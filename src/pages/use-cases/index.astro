@@ -1,0 +1,85 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+
+const dirPath = path.resolve('./src/data/use-cases');
+let files: string[] = [];
+if (fs.existsSync(dirPath)) {
+  files = fs.readdirSync(dirPath).filter(f => f.endsWith('.md'));
+}
+
+const useCases = files.map(file => {
+  const slug = file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+  const fullPath = path.join(dirPath, file);
+  const content = fs.readFileSync(fullPath, 'utf-8');
+  const titleMatch = content.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1] : slug.replace(/-/g, ' ');
+  const pMatch = content.match(/<p>([\s\S]+?)<\/p>/);
+  const desc = pMatch ? pMatch[1].trim() : '';
+
+  return { slug, title, desc };
+});
+
+const pageTitle = "Enterprise AI & n8n Automation Use Cases | Primuez";
+const pageDesc = "Explore 30+ production architectures, autonomous agent case studies, and n8n workflow systems engineered by Primuez (Rahul Kasturiya).";
+const canonicalUrl = "https://primuez.in/use-cases";
+---
+
+<Layout title={pageTitle} description={pageDesc} canonical={canonicalUrl}>
+  <main class="relative min-h-screen bg-[#0a0a0f] text-white flex flex-col justify-between py-12 px-6 md:px-12 font-space-mono">
+    <!-- Dynamic Background -->
+    <div class="fixed inset-0 z-0 bg-gradient-to-br from-[#0a0a0f] via-[#0d1117] to-[#0a0e1a] pointer-events-none"></div>
+    <div class="fixed top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-cyan-500/20 via-cyan-500/60 to-amber-500/20"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full flex-grow">
+      <!-- Navigation Breadcrumb -->
+      <div class="mb-8 text-xs flex items-center gap-2 text-cyan-400/80">
+        <a href="/" class="hover:text-cyan-300 transition-colors">HOME</a>
+        <span>//</span>
+        <span class="text-gray-300">USE CASES DIRECTORY</span>
+      </div>
+
+      <!-- Header -->
+      <header class="mb-12 border-b border-cyan-500/20 pb-8">
+        <h1 class="text-3xl md:text-5xl font-bold font-syne text-white uppercase tracking-tight mb-4">
+          Autonomous Systems & Use Cases
+        </h1>
+        <p class="text-gray-400 text-sm md:text-base max-w-3xl leading-relaxed">
+          Production case studies, multi-agent pipelines, Odoo ERP integrations, and enterprise n8n workflow architectures engineered for scale and speed.
+        </p>
+      </header>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {useCases.map((uc, idx) => (
+          <a
+            href={`/use-cases/${uc.slug}`}
+            class="group border border-cyan-500/20 bg-black/40 hover:bg-black/60 hover:border-cyan-400/50 backdrop-blur-md rounded-lg p-6 flex flex-col justify-between transition-all duration-300 shadow-[0_0_20px_rgba(0,240,255,0.02)] hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]"
+          >
+            <div>
+              <div class="text-[10px] text-cyan-400 font-mono tracking-widest uppercase mb-3 flex items-center justify-between">
+                <span>NODE 0{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
+                <span class="text-amber-400">// VERIFIED</span>
+              </div>
+              <h2 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors uppercase font-syne mb-3 line-clamp-2">
+                {uc.title}
+              </h2>
+              <p class="text-xs text-gray-400 leading-relaxed line-clamp-3 mb-4">
+                {uc.desc}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/5 flex items-center text-xs text-cyan-400 group-hover:translate-x-1 transition-transform">
+              Explore Architecture &rarr;
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full text-center mt-12 text-[10px] text-gray-600 border-t border-white/5 pt-6">
+      COPYRIGHT &copy; 2026 RAHUL KASTURIYA. ALL RIGHTS RESERVED. // DESIGNED FOR METRIC EXCELLENCE
+    </div>
+  </main>
+</Layout>

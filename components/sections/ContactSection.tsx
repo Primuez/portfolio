@@ -480,7 +480,9 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
               <span className="font-mono text-xs text-text-muted">AI Systems & Autonomous Workflows</span>
               <a href="mailto:contact@primuez.in" className="font-mono text-xs text-cyan hover:underline mt-1">contact@primuez.in</a>
             </div>
-            <div className="flex items-center gap-6 font-mono text-xs text-text-muted">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 font-mono text-xs text-text-muted">
+              <a href="/use-cases" className="text-cyan hover:underline transition-colors duration-200">Use Cases</a>
+              <a href="/map" className="hover:text-white hover:text-glow-cyan transition-colors duration-200">Node Map</a>
               <a href="https://github.com/primuez" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:text-glow-cyan transition-colors duration-200">GitHub</a>
               <a href="https://youtube.com/@Primuez" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:text-glow-cyan transition-colors duration-200">YouTube</a>
               <a href="https://www.linkedin.com/in/rahul-kasturiya-796910363" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:text-glow-cyan transition-colors duration-200">LinkedIn</a>

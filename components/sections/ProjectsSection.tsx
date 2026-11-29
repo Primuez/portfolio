@@ -47,7 +47,7 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         desc: "Autonomous full-stack insurance intelligence & policy auditing platform with real-time credit balance metering.",
         techDetails: "Engineered solo: Complete user authentication via Google OAuth, PostgreSQL/Supabase database for real-time balance & credit ledger management, automated payment gateway integration, and PDF RAG policy analysis.",
         tags: ["Full-Stack Product", "Google OAuth", "Supabase DB", "Payment Rails", "Vercel", "Solo Built"],
-        logoUrl: "/logo-primuezsure.png"
+        logoUrl: "/logo-primuezsure.webp"
       },
       {
         name: "InkTwin",
@@ -102,7 +102,7 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         desc: "A voice-first agent that listens, reasons, and autonomously executes multi-step tasks across your stack while you keep your hands free.",
         techDetails: "Ties real-time audio WebSockets to TTS and STT engines. Processes incoming commands through n8n tool-calling agents to execute operations across business apps.",
         tags: ["Voice AI", "LLM", "n8n", "Real-Time"],
-        logoUrl: "/voice-ai-agent.png"
+        logoUrl: "/voice-ai-agent.webp"
       },
       {
         name: "Autonomous Mesh & 24/7 Agent Cluster",
@@ -370,7 +370,7 @@ export const ProjectsSection: React.FC = () => {
               <WorkflowCard
                 name="Voice AI Agent"
                 desc="Doesn't just talk — it does the work for you. A voice-first agent that listens, reasons, and autonomously executes multi-step tasks across your stack while you keep your hands free."
-                image="/voice-ai-agent.png"
+                image="/voice-ai-agent.webp"
                 delay={700}
               />
             </div>
