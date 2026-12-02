@@ -13,13 +13,13 @@ const RECEIPT_CARDS = [
     usd: 'Starts at $150',
     inr: '₹12,000+',
     color: 'cyan' as const,
-    desc: 'Multi-step workflows & CRM setups. Documentation + handover call.',
+    desc: 'Multi-step workflows, API bridges & CRM setups. Documentation + handover call.',
     features: [
-      'Multi-step workflows & CRM setups',
+      'Multi-step workflows & API integrations',
       'Full error handling & logging',
-      '3-6 node workflow or AI agent',
+      'Up to 2 scoped revision rounds',
       'Documentation + handover call',
-      '30-day bug support',
+      '30-day post-launch bug support',
     ],
     cta: 'Get Professional Build',
     url: 'https://cal.com/prime-s/30min',
@@ -30,29 +30,29 @@ const RECEIPT_CARDS = [
     inr: '₹25,000 - ₹65,000',
     color: 'amber' as const,
     popular: true,
-    desc: 'End-to-end AI systems, SaaS MVPs & enterprise pipelines.',
+    desc: 'End-to-end AI systems, autonomous agents & full-stack SaaS MVPs.',
     features: [
-      'End-to-end AI systems',
-      'Multi-model orchestration',
-      'SaaS MVPs & enterprise pipelines',
-      'Full system architecture',
-      'Unlimited revisions in scope',
+      'End-to-end AI systems & SaaS MVPs',
+      'Multi-model & MCP orchestration',
+      'Full system architecture & repo handover',
+      'Up to 3 scoped revision rounds',
+      '30-day post-launch bug support',
     ],
     cta: 'Build Something Premium',
     url: 'https://cal.com/prime-s/30min',
   },
   {
     tier: 'Advanced Enterprise Systems',
-    usd: 'Up to $1,000',
+    usd: '$1,000+',
     inr: '₹75,000 - ₹1,00,000+',
     color: 'violet' as const,
-    desc: 'High-level complex architectures. Full architecture ownership.',
+    desc: 'Multi-department AI architectures, ERP pipelines & full production ownership.',
     features: [
-      'Complex architectures',
-      'Full architecture ownership',
-      'Multi-department automation',
-      'Ongoing async support',
-      'Architecture reviews & Roadmap planning',
+      'Complex multi-agent & full-stack architectures',
+      'Full architecture & repository ownership',
+      'Multi-department ERP/CRM automation',
+      'Up to 3 scoped revision rounds per milestone',
+      '60-day priority bug support',
     ],
     cta: 'Discuss Scope',
     url: 'https://cal.com/prime-s/30min',
@@ -60,15 +60,15 @@ const RECEIPT_CARDS = [
 ];
 
 const VIP_CARD = {
-  tier: 'Monthly Retainer / Fractional CTO',
+  tier: 'Monthly Retainer / Fractional Forward Deployed Engineer',
   usd: 'Open for discussion',
   inr: 'Custom Retainer',
   features: [
     'Full architecture ownership',
-    'Multi-department automation',
-    'Ongoing async support',
+    'Multi-department AI & product shipping',
+    'Ongoing async support & incident response',
     'Weekly strategic check-ins',
-    'Architecture reviews',
+    'Architecture reviews & evals',
     'Roadmap planning',
   ],
   cta: 'Discuss Retainer',
@@ -117,7 +117,6 @@ function ReceiptCardInner({
         shadow-[0_14px_44px_rgba(0,0,0,0.65),0_3px_10px_rgba(0,0,0,0.45)]
         ${card.popular ? `ring-1 ${cls.ring}` : ''}`}
     >
-      {/* ── MOST POPULAR badge ── */}
       {card.popular && (
         <div
           className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 px-5 py-1.5 rounded-full
@@ -129,7 +128,6 @@ function ReceiptCardInner({
         </div>
       )}
 
-      {/* ── HEADER ── */}
       <div className={`p-6 pb-4 ${card.popular ? 'pt-8' : ''}`}>
         <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted mb-2">{card.tier}</p>
         <h3 className={`font-sans font-bold text-3xl leading-tight ${cls.text}`}>{card.usd}</h3>
@@ -137,10 +135,8 @@ function ReceiptCardInner({
         <p className="text-zinc-400 text-xs mt-2 font-sans leading-relaxed min-h-[32px]">{card.desc}</p>
       </div>
 
-      {/* paper edge divider */}
       <div className={`h-px mx-6 ${cls.divider}`} />
 
-      {/* ── RECEIPT BODY ── */}
       <div className="relative flex-1 overflow-hidden rounded-b-xl">
         <motion.div style={{ clipPath }} className="px-6 pt-4">
           <ul className="space-y-2.5 pb-6">
@@ -153,14 +149,12 @@ function ReceiptCardInner({
           </ul>
         </motion.div>
 
-        {/* glowing print line */}
         <motion.div
           className={`absolute left-4 right-4 h-px pointer-events-none ${cls.line}`}
           style={{ top: lineTop, opacity: lineOpacity }}
         />
       </div>
 
-      {/* ── CTA ── */}
       <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="px-6 pb-6 pt-2 z-20">
         <a
           href={card.url}
@@ -224,7 +218,6 @@ function VipReceiptCard({
       transition-shadow duration-500
       hover:shadow-[0_0_0_1px_rgba(239,68,68,0.5),0_0_30px_rgba(239,68,68,0.25),0_14px_44px_rgba(0,0,0,0.65)]">
 
-      {/* ── HEADER ── */}
       <div className="p-6 md:p-8 pb-4 md:pb-5">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
@@ -250,10 +243,8 @@ function VipReceiptCard({
         </div>
       </div>
 
-      {/* paper edge divider */}
       <div className="h-px mx-6 md:mx-8 bg-red-500/20" />
 
-      {/* ── RECEIPT BODY ── */}
       <div className="relative flex-1 overflow-hidden rounded-b-xl">
         <motion.div style={{ clipPath }} className="px-6 md:px-8 pt-5 pb-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-3">
@@ -266,7 +257,6 @@ function VipReceiptCard({
           </div>
         </motion.div>
 
-        {/* glowing red print line */}
         <motion.div
           className="absolute left-4 right-4 h-px pointer-events-none
             bg-red-500 shadow-[0_0_6px_#ef4444,0_0_16px_rgba(239,68,68,0.4)]"
@@ -274,7 +264,6 @@ function VipReceiptCard({
         />
       </div>
 
-      {/* CTA — mobile only (bottom) */}
       <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="md:hidden px-6 pb-6 pt-2">
         <button
           onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
@@ -323,12 +312,10 @@ export default function PricingSection() {
   const { ref: containerRef, scrollYProgress } = useScrollTarget<HTMLElement>({ offset: ['start start', 'end end'] });
   const smoothP = useSpring(scrollYProgress, { stiffness: 160, damping: 40, restDelta: 0.001 });
 
-  // Top-3 cards: unroll 8% → 62% of scroll
   const clipPct    = useTransform(smoothP, [0.06, 0.62], [100, 0]);
   const ctaOpacity = useTransform(smoothP, [0.60, 0.72], [0, 1]);
   const ctaY       = useTransform(smoothP, [0.60, 0.72], [14, 0]);
 
-  // VIP card: unroll after top-3 are done, 72% → 92%
   const vipClip    = useTransform(smoothP, [0.72, 0.93], [100, 0]);
   const vipCtaOp   = useTransform(smoothP, [0.91, 0.98], [0, 1]);
   const vipCtaY    = useTransform(smoothP, [0.91, 0.98], [14, 0]);
@@ -353,17 +340,16 @@ export default function PricingSection() {
           style={{ willChange: 'transform, opacity' }}
         >
           <SectionHeader number="04" command="> ./pricing --transparent" title="What's the Investment?" />
-          <h2 id="pricing-heading" className="sr-only">What does Primuez charge for AI automation, n8n workflows, and SaaS development projects?</h2>
+          <h2 id="pricing-heading" className="sr-only">What does Primuez charge for Forward Deployed AI engineering, full-stack SaaS MVPs, and automation systems?</h2>
           
           <p className="text-text-muted mt-4 mb-6 max-w-2xl text-base leading-relaxed font-sans">
-            No hidden rates. No surprise scope creep. Fixed-price proposals, 30-day free support, and clear delivery timelines.
+            No hidden rates. No surprise scope creep. Fixed-price proposals, defined revision rounds, 30–60 day bug support, and clear delivery timelines.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-widest text-text-muted mb-8 hidden md:flex items-center gap-2">
             <span className="text-cyan animate-pulse">▼</span> scroll to print receipts
           </p>
         </motion.div>
 
-        {/* ── Desktop layout ── */}
         <div className="hidden md:block">
           <div className="grid lg:grid-cols-3 gap-6 pt-6">
             {RECEIPT_CARDS.map((card, i) => (
@@ -382,7 +368,6 @@ export default function PricingSection() {
           </div>
         </div>
 
-        {/* ── Mobile layout ── */}
         <div className="block md:hidden">
           <div className="flex flex-col gap-8 pt-6">
             {RECEIPT_CARDS.map((card, i) => (

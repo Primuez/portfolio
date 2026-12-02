@@ -9,43 +9,43 @@ import { SectionHeader } from '@/components/SectionHeader';
 const FAQ_DATA = [
   {
     q: 'Who is Primuez?',
-    a: 'Primuez is the developer brand and identity of Rahul Kasturiya — a Triple Oracle Certified AI Systems Builder, n8n Automation Specialist, and founder of InkTwin, PrimuezSure, and Primuez Guard based in Raipur/Durg, India.',
+    a: 'Primuez is the engineering brand of Rahul Kasturiya — a Forward Deployed AI & Full-Stack Systems Engineer (AI generalist, not limited to a single tool), Triple Oracle AI & 7x Linux Foundation certified, and builder of InkTwin and PrimuezSure Advisor based in Raipur/Durg, India.',
   },
   {
-    q: 'What is Primuez Guard and how does it protect businesses?',
-    a: 'Primuez Guard is an autonomous AI verification agent designed to eliminate invoice fraud. It extracts PDF line items via OCR, verifies vendor legitimacy via web search and GST records, and validates invoice totals before authorizing payments.',
+    q: 'What is the difference between PrimuezSure Advisor and Primuez Guard?',
+    a: 'PrimuezSure Advisor is my live full-stack insurance intelligence SaaS (primuezsure.primuez.in) with Google OAuth, Supabase credit ledgers, and PDF policy auditing. Primuez Guard is a separate autonomous invoice-fraud & vendor verification agent built during the Arc Hackathon.',
   },
   {
     q: 'How long does a project typically take?',
-    a: 'Micro-Builds are delivered in 2–4 days. Professional Automation projects take 5–10 days. Premium AI Integration or SaaS MVPs take 2–4 weeks depending on scope. Timeline is agreed before work begins — no vague "it depends."',
+    a: 'Professional Automation builds take 3–7 days. Premium AI Integration or Full-Stack SaaS MVPs take 1–3 weeks. Advanced Enterprise Systems take 2–4+ weeks depending on scope. Every timeline is agreed upfront before work begins — no vague "it depends."',
   },
   {
     q: 'Do I need to manage you or check in constantly?',
-    a: "No. You describe the outcome you need, I ask any clarifying questions upfront, then disappear and build. You get async updates and a final handover call. You don't need to know how any of it works technically.",
+    a: "No. You describe the outcome you need, I ask clarifying questions upfront, then ship in tight iterations. You get async updates, full repo ownership, and a final handover call.",
   },
   {
     q: "You're self-taught — how do I know the work will be solid?",
-    a: 'Look at what shipped: InkTwin (live SaaS), PrimuezSure (live SaaS), the Odoo Enterprise architecture presented at a business show in Raipur, and the CA Automation Suite (AI Legal and Tax advisors built and working). Self-taught means I learned by building real systems, not passing exams. The credentials section has the verifiable proof.',
+    a: "I'm completing my BCA while learning systems engineering by shipping real production software: InkTwin (live SaaS), PrimuezSure Advisor (live SaaS), autonomous financial/legal agents, and the Odoo Enterprise architecture presented in Raipur. You can also inspect my verified Oracle, Linux Foundation, and IBM credentials above.",
   },
   {
     q: "What if I don't know exactly what I need?",
-    a: "That's fine — most clients don't. Fill the \"Work With Me\" form and describe the problem you're trying to solve, not the solution. I'll come back with a scoped proposal including what I'd build and which tier it falls under.",
+    a: 'That\'s fine — most clients don\'t. Fill out the "Work With Me" form or book a 15-min quick chat and describe the bottleneck you want solved. I\'ll come back with a scoped fixed-price proposal and recommended architecture.',
   },
   {
     q: 'Can you integrate with tools I already use?',
-    a: 'Almost certainly yes. If it has an API, webhook, or can export data — I can connect it. Current integrations include Odoo, Zoho, WhatsApp (via Evolution API), GST portal, IndiaMART, Kickbox, Cloudflare, Vercel, Google Workspace, and any standard REST/HTTP endpoint.',
+    a: 'Almost certainly yes. If it has an API, webhook, or database — I can connect it. Current integrations include Odoo, Zoho, Supabase, PostgreSQL, WhatsApp (Evolution API), GST portal, IndiaMART, Cloudflare, Vercel, Google Workspace, MCP servers, and custom REST/HTTP endpoints.',
   },
   {
     q: 'What happens if something breaks after delivery?',
-    a: "Micro-Builds come with 0 days post-delivery support (it's priced that way). Professional builds include 30-day bug support. Premium builds include 60 days. Monthly retainers include ongoing support as part of the deal. Bugs caused by my code are always fixed at no extra cost within the support window.",
+    a: 'Professional Automation and Premium AI Integration builds include 30-day post-launch bug support. Advanced Enterprise Systems include 60-day priority bug support. Ongoing async support and continuous iteration are covered under a Monthly Retainer. Bugs caused by my code are always fixed at no extra cost within your support window.',
   },
   {
     q: 'Do you work with international clients?',
-    a: 'Yes. Pricing is listed in both INR and USD. Communication is async-first and timezone-flexible. Payment in USD, EUR, or INR — all accepted.',
+    a: 'Yes. Pricing is listed transparently in both INR and USD. Communication is async-first and timezone-flexible, with payments accepted in USD, EUR, or INR.',
   },
   {
     q: 'I have a big project. Where do I start?',
-    a: 'Book a scope call via the "Work With Me" form. Large projects are broken into scoped phases so you\'re never paying for everything upfront. We agree on Phase 1, I build it, you see it working — then we plan Phase 2.',
+    a: 'Book a 30-min scope call or submit the "Work With Me" form. Large systems are broken into scoped milestones so you never pay for everything upfront — we ship Phase 1 to production first, then expand into Phase 2.',
   },
 ];
 
@@ -170,7 +170,6 @@ export default function FAQSection() {
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    // Disable scroll-driven glitch on mobile — it causes jank and is disorienting
     if (isMobile) return;
 
     const el = listRef.current;
@@ -235,8 +234,8 @@ export default function FAQSection() {
         viewport={{ once: true, amount: 0.05 }}
         style={{ willChange: 'transform, opacity' }}
       >
-        <SectionHeader number="09" command="> ./faq --resolve-objections" title="Frequently Asked Questions" />
-        <h2 id="faq-heading" className="sr-only">Frequently asked questions about Primuez AI automation projects, timelines, and pricing</h2>
+        <SectionHeader number="11" command="> ./faq --resolve-objections" title="Frequently Asked Questions" />
+        <h2 id="faq-heading" className="sr-only">Frequently asked questions about Primuez Forward Deployed AI projects, timelines, and pricing</h2>
         <p className="text-text-muted mt-4 mb-8 md:mb-12 max-w-2xl text-sm md:text-base leading-relaxed">
           Real answers to the questions clients ask before reaching out — so you don&apos;t have to wait for a reply to decide.
         </p>

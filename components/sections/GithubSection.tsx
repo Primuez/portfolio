@@ -7,16 +7,6 @@ import { ShaderBackgroundSection } from '@/components/ShaderBackground';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useIsMobile } from '@/hooks/use-mobile';
 
-interface GithubRepo {
-  id: number;
-  name: string;
-  description: string;
-  html_url: string;
-  stargazers_count: number;
-  forks_count: number;
-  language: string;
-}
-
 const FALLBACK_REPOS: LiquidRepo[] = [
   {
     id: 1218800483,
@@ -66,7 +56,7 @@ const FALLBACK_REPOS: LiquidRepo[] = [
   {
     id: 1366078944,
     name: 'agents-backup',
-    description: 'Production container configuration, reverse proxy SSL configs, and automated n8n backup pipelines.',
+    description: 'Production container configuration, reverse proxy SSL configs, and automated infrastructure backups.',
     html_url: 'https://github.com/Primuez/agents-backup',
     stargazers_count: 0,
     forks_count: 0,
@@ -130,17 +120,13 @@ function LiquidRepoCard({
     return `${Math.max(-1.5, Math.min(1.5, raw))}deg`;
   });
 
-  // Alternate 3D tilt directions for a gorgeous layout cascade
-  const tiltAngle = index % 3 === 0 ? -12 : index % 3 === 2 ? 12 : 0;
-
-  // Assign a distinct 3D rotation axis and direction to each card to simulate a Rubik's Cube rotation assembly
   const rotations = [
-    { rotateX: 90, rotateY: 0, rotateZ: -10, x: -80, y: 0, scale: 0.8 },      // Left-face twist
-    { rotateX: 0, rotateY: -90, rotateZ: 10, x: 0, y: -80, scale: 0.8 },      // Top-face twist
-    { rotateX: -90, rotateY: 0, rotateZ: -10, x: 80, y: 0, scale: 0.8 },     // Right-face twist
-    { rotateX: 0, rotateY: 90, rotateZ: 10, x: -80, y: 80, scale: 0.8 },     // Bottom-left corner spin
-    { rotateX: 90, rotateY: 90, rotateZ: 0, x: 0, y: 80, scale: 0.8 },        // Center-bottom twist
-    { rotateX: -90, rotateY: -90, rotateZ: 15, x: 80, y: 80, scale: 0.8 }    // Bottom-right corner spin
+    { rotateX: 90, rotateY: 0, rotateZ: -10, x: -80, y: 0, scale: 0.8 },
+    { rotateX: 0, rotateY: -90, rotateZ: 10, x: 0, y: -80, scale: 0.8 },
+    { rotateX: -90, rotateY: 0, rotateZ: -10, x: 80, y: 0, scale: 0.8 },
+    { rotateX: 0, rotateY: 90, rotateZ: 10, x: -80, y: 80, scale: 0.8 },
+    { rotateX: 90, rotateY: 90, rotateZ: 0, x: 0, y: 80, scale: 0.8 },
+    { rotateX: -90, rotateY: -90, rotateZ: 15, x: 80, y: 80, scale: 0.8 }
   ];
   
   const cardRotation = rotations[index % rotations.length];
@@ -206,9 +192,7 @@ function LiquidRepoCard({
 
 export default function GithubSection() {
   const [repos, setRepos] = useState<LiquidRepo[]>(FALLBACK_REPOS);
-  const [loadingRepos, setLoadingRepos] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     async function loadRepos() {
@@ -234,8 +218,6 @@ export default function GithubSection() {
         }
       } catch (e) {
         console.error(e);
-      } finally {
-        setLoadingRepos(false);
       }
     }
     loadRepos();
@@ -255,12 +237,12 @@ export default function GithubSection() {
       >
         <ShaderBackgroundSection opacity={0.6} />
         <div className="relative z-10">
-        <SectionHeader number="03" command="> curl -s https://api.github.com" title="GitHub Activity" />
+        <SectionHeader number="07" command="> curl -s https://api.github.com" title="GitHub Activity" />
         <h2 id="github-heading" className="sr-only">What open-source projects has Primuez published on GitHub?</h2>
-        <p className="sr-only">Rahul Kasturiya (Primuez) publishes automation workflows, AI agent experiments, and SaaS boilerplates across two GitHub profiles: @primuez and @primmius.</p>
+        <p className="sr-only">Rahul Kasturiya (Primuez) publishes full-stack AI systems, agent pipelines, and SaaS boilerplates across two GitHub profiles: @primuez and @primmius.</p>
         
         <p className="text-text-muted mt-4 mb-6 max-w-2xl text-base leading-relaxed font-sans">
-          Open-source repositories, developer tools, and automation scripts published across @primuez and @primmius.
+          Open-source repositories, AI agent harnesses, and developer tools published across @primuez and @primmius.
         </p>
 
         <div className="mt-6">

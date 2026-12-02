@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Plus, Cpu, Zap, ArrowRight, Sparkles, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { Plus, Zap, ArrowRight, Sparkles, ShieldAlert } from 'lucide-react';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useUI } from '@/lib/contexts/UIContext';
@@ -33,47 +33,25 @@ interface ServiceCategory {
 
 const SERVICES_CATEGORIES: ServiceCategory[] = [
   {
-    id: "automation-systems",
-    slotNumber: "BLADE_01 // AUTO_SYSTEMS",
-    title: "Business Automation & Workflow Systems",
-    tagline: "Stop doing repetitive work manually. Custom n8n pipelines that execute 24/7.",
-    statusText: "PIPELINES // ONLINE",
+    id: "saas-development",
+    slotNumber: "BLADE_01 // FULL_STACK_AI",
+    title: "Full-Stack AI Products & SaaS MVPs",
+    tagline: "Forward-deployed product engineering: auth, databases, payment rails, and AI engines shipped solo.",
+    statusText: "EDGE_DEPLOY // READY",
     services: [
       {
-        icon: "⚙️",
-        title: "n8n Workflow Automation",
-        outcome: "Manual processes run themselves",
-        desc: "Eliminate manual lead capture, CRM injection, automated email sequences, GST reconciliation, and WhatsApp outreach to save hours of daily work.",
-        tags: ["n8n", "Webhooks", "API Chains", "Scheduling"]
+        icon: "🚀",
+        title: "Full-Stack AI SaaS MVP Build",
+        outcome: "Production software in 2–4 weeks",
+        desc: "Launch your custom AI application globally with Google OAuth, Supabase/PostgreSQL credit ledgers, payment rails, and Cloudflare Workers / Vercel edge deployment.",
+        tags: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers", "SaaS MVP"]
       },
       {
-        icon: "🔗",
-        title: "Custom API & Webhook Integration",
-        outcome: "Any system connected to any other",
-        desc: "Connect ERPs, CRMs, WhatsApp, payment gateways, and government portals into a unified workflow with robust error handling and fail-safes.",
-        tags: ["REST APIs", "Webhooks", "OAuth 2.0", "Fallback Logic"]
-      },
-      {
-        icon: "🏢",
-        title: "Enterprise Architecture (Odoo + IndiaMART + GST)",
-        outcome: "Automated manufacturing sales pipeline",
-        desc: "Automate manufacturing sales pipelines. Connect IndiaMART leads directly to Odoo CRM and set up daily automated GST reconciliation using n8n.",
-        tags: ["Odoo ERP", "n8n", "IndiaMART", "Enterprise Architecture"],
-        honestLabel: "Built to order — architecture ready"
-      },
-      {
-        icon: "💼",
-        title: "CA Automation & Compliance Suite",
-        outcome: "Automated firm operations & filing",
-        desc: "Automate CA firm efficiency with AI Legal Advisor, Tax Advisor Agent, and Invoice Generator tools for frictionless compliance.",
-        tags: ["Taxation", "AI Legal", "Invoice Gen", "Compliance"]
-      },
-      {
-        icon: "💬",
-        title: "AI WhatsApp Business Agent",
-        outcome: "24/7 lead qualification & follow-up",
-        desc: "Engage leads and automate customer follow-ups 24/7 via semi-autonomous conversational agents featuring auto-token refresh lifecycles.",
-        tags: ["WhatsApp API", "Evolution API", "n8n", "Lead Nurture"]
+        icon: "📈",
+        title: "GhostRank Programmatic Growth Engine",
+        outcome: "Hands-off organic & GEO search engine",
+        desc: "Self-sustaining search traffic engine that polls keywords, generates GEO-compliant landing pages via Gemini/DeepSeek, and pushes automatically to CDN.",
+        tags: ["Programmatic SEO", "GEO Compliance", "Git Automation", "Linux VPS"]
       }
     ]
   },
@@ -81,35 +59,80 @@ const SERVICES_CATEGORIES: ServiceCategory[] = [
     id: "ai-agents",
     slotNumber: "BLADE_02 // AGENT_RACK",
     title: "Autonomous AI Agents & Voice Systems",
-    tagline: "Hands-free AI agents that think, reason, and execute actions across your stack.",
+    tagline: "Production agent harnesses that reason over documents, call tools, and execute across your stack.",
     statusText: "LLM REASONER // ACTIVE",
     services: [
       {
         icon: "🎙️",
-        title: "Voice AI Customer Agents",
+        title: "Voice AI Customer & Ops Agents",
         outcome: "Voice agent that listens, reasons & acts",
         desc: "Execute complex tasks hands-free with voice-first agents that listen, reason via LLMs, and take real-time actions across your internal apps.",
-        tags: ["Voice AI", "LLM Agents", "Real-Time Action", "n8n"]
+        tags: ["Voice AI", "LLM Agents", "WebSockets", "Real-Time Action"]
       },
       {
         icon: "⚖️",
-        title: "Tax & Legal Reasoning Agents",
-        outcome: "Autonomous legal & tax compliance analysis",
-        desc: "Automated reasoning engines that parse raw financial/legal data, forecast liabilities, and draft compliance documents with strict precision.",
-        tags: ["Taxation AI", "RAG", "Legal Reasoning", "Document Synthesis"]
+        title: "Tax, Financial & Legal Reasoning Agents",
+        outcome: "Autonomous compliance & due diligence",
+        desc: "Deterministic + LLM reasoning engines that parse raw financial/legal PDFs via OCR, audit GST/tax liabilities, and draft structured reports with strict precision.",
+        tags: ["RAG", "Mistral OCR", "Taxation AI", "Document Synthesis"]
       },
       {
         icon: "🧠",
-        title: "Multi-Model AI Orchestrator",
-        outcome: "Zero-downtime model switching",
-        desc: "Orchestrate local LLMs (DeepSeek-R1, LLaMA3, Qwen) with intelligent fallback logic that switches models automatically if primary providers fail.",
-        tags: ["Ollama", "Multi-Model", "Auto-Fallback", "Local LLM"]
+        title: "Multi-Model AI Orchestrator & MCP",
+        outcome: "Zero-downtime model switching & tool use",
+        desc: "Orchestrate frontier and local LLMs (Gemini, Claude, DeepSeek, LLaMA3) with MCP tool integrations and automatic fallback routing.",
+        tags: ["MCP", "Multi-Model", "Auto-Fallback", "Ollama / Local LLM"]
+      }
+    ]
+  },
+  {
+    id: "automation-systems",
+    slotNumber: "BLADE_03 // ENTERPRISE_OPS",
+    title: "Enterprise Integrations & Workflow Automation",
+    tagline: "Bespoke API bridges, ERP syncs, and 24/7 operational pipelines built with Python, Node.js, and n8n.",
+    statusText: "PIPELINES // ONLINE",
+    services: [
+      {
+        icon: "🔗",
+        title: "Custom API & Webhook Engineering",
+        outcome: "Any system connected to any other",
+        desc: "Connect ERPs, CRMs, WhatsApp, payment gateways, and government portals into a unified backend with robust error handling, retries, and fail-safes.",
+        tags: ["REST APIs", "Webhooks", "OAuth 2.0", "Python / Node.js"]
+      },
+      {
+        icon: "🏢",
+        title: "Enterprise Architecture (Odoo + IndiaMART + GST)",
+        outcome: "Automated manufacturing sales pipeline",
+        desc: "Connect IndiaMART leads directly to Odoo CRM, automate WhatsApp follow-ups, trigger orders, and run daily GST ledger reconciliation.",
+        tags: ["Odoo ERP", "IndiaMART", "GST Reconciliation", "Enterprise Architecture"],
+        honestLabel: "Built to order — architecture ready"
+      },
+      {
+        icon: "⚙️",
+        title: "Workflow & Ops Automation (n8n + Custom Code)",
+        outcome: "Manual processes run themselves",
+        desc: "Eliminate manual lead capture, CRM injection, invoice PDF generation, and multi-channel follow-ups using the right mix of custom code and n8n.",
+        tags: ["n8n", "Python", "Webhooks", "Scheduling"]
+      },
+      {
+        icon: "💼",
+        title: "CA Automation & Compliance Suite",
+        outcome: "Automated firm operations & filing",
+        desc: "Streamline CA firm operations with GSTR-2B reconciliation, vendor recovery notices, AI tax/legal research, and automated invoice pipelines.",
+        tags: ["Taxation", "GST IMS/2B", "Invoice Gen", "Compliance"]
+      },
+      {
+        icon: "💬",
+        title: "AI WhatsApp Business Agent",
+        outcome: "24/7 lead qualification & follow-up",
+        desc: "Engage leads and automate customer follow-ups 24/7 via conversational agents featuring auto-token refresh lifecycles and CRM sync.",
+        tags: ["WhatsApp API", "Evolution API", "Lead Nurture", "CRM Sync"]
       }
     ]
   },
   {
     id: "ai-content",
-    slotNumber: "BLADE_03 // MEDIA_ENGINE",
+    slotNumber: "BLADE_04 // MEDIA_ENGINE",
     title: "AI Content & Media Generation",
     tagline: "Generate original audio, video creatives, and marketing collateral at scale.",
     statusText: "GENERATOR // STANDBY",
@@ -118,7 +141,7 @@ const SERVICES_CATEGORIES: ServiceCategory[] = [
         icon: "🎵",
         title: "AI Music Generation Pipelines",
         outcome: "Original audio tracks, zero licensing fees",
-        desc: "Generate original background music, jingles, and brand tracks on demand. Suno-powered pipelines that are batch-ready and copyright-clean.",
+        desc: "Generate original background music, jingles, and brand tracks on demand. Batch-ready, copyright-clean audio pipelines.",
         tags: ["Suno AI", "AI Audio", "Batch Processing", "Brand Audio"]
       },
       {
@@ -127,29 +150,6 @@ const SERVICES_CATEGORIES: ServiceCategory[] = [
         outcome: "High-converting UGC ad creatives",
         desc: "Produce script-to-video ads, product demos, and social content automatically without studio production crews or expensive video teams.",
         tags: ["UGC Ads", "AI Video", "Script-to-Video", "Content Automation"]
-      }
-    ]
-  },
-  {
-    id: "saas-development",
-    slotNumber: "BLADE_04 // SAAS_CORE",
-    title: "SaaS MVPs & Programmatic Growth Engines",
-    tagline: "From idea to live production software. Global scale, edge infrastructure.",
-    statusText: "EDGE_DEPLOY // READY",
-    services: [
-      {
-        icon: "🚀",
-        title: "Full-Stack SaaS MVP Build",
-        outcome: "Production software in 4-6 weeks",
-        desc: "Launch your custom SaaS product globally with zero server maintenance overhead. Built on Cloudflare Workers edge runtime for maximum speed.",
-        tags: ["Next.js", "Hono", "Cloudflare Workers", "SaaS MVP"]
-      },
-      {
-        icon: "📈",
-        title: "GhostRank SEO Automation Engine",
-        outcome: "Hands-off organic search domination",
-        desc: "Self-sustaining search traffic engine that polls keywords, generates GEO-compliant landing pages via DeepSeek/Gemini, and pushes to CDN.",
-        tags: ["Programmatic SEO", "GEO Compliance", "Git Automation", "Linux VPS"]
       }
     ]
   }
@@ -219,12 +219,10 @@ function CyberBlade({
             : 'border-white/[0.08] hover:border-cyan/40 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6)]'
         }`}
       >
-        {/* Top glowing server rack accent line */}
         <div className={`h-[2px] w-full transition-all duration-500 ${
           isFocused ? 'bg-gradient-to-r from-cyan via-emerald-400 to-cyan' : 'bg-white/5 group-hover:bg-cyan/40'
         }`} />
 
-        {/* Blade Header Bar */}
         <button
           onClick={onToggle}
           type="button"
@@ -268,7 +266,6 @@ function CyberBlade({
           </div>
         </button>
 
-        {/* Expanded Content Area */}
         <AnimatePresence>
           {isFocused && (
             <motion.div
@@ -332,11 +329,10 @@ function CyberBlade({
                   ))}
                 </div>
 
-                {/* Call to action bar for this category */}
                 <div className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 bg-cyan/[0.02] p-4 rounded-xl border border-cyan/10">
                   <div className="flex items-center gap-2 text-xs font-mono text-white/80">
                     <Sparkles className="w-4 h-4 text-cyan" />
-                    <span>Need a custom build in this category? Let&apos;s map your workflow.</span>
+                    <span>Need a custom build in this category? Let&apos;s scope your system.</span>
                   </div>
                   <button
                     onClick={onWorkWithMe}
@@ -361,7 +357,6 @@ export default function ServicesSection({ onWorkWithMe }: { onWorkWithMe?: () =>
   const [activeCategory, setActiveCategory] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // GSAP ScrollTrigger Entrance Animation (3D fly in from Z-axis)
   useEffect(() => {
     if (!containerRef.current) return;
 
@@ -398,19 +393,18 @@ export default function ServicesSection({ onWorkWithMe }: { onWorkWithMe?: () =>
     <section id="services" className="pt-16 md:pt-32 relative">
       <div className="relative z-10">
         <SectionHeader
-          number="03"
+          number="02"
           command="> ./services --what-i-build-for-you"
           title="What I Build For You"
         />
         <h2 id="services-heading" className="sr-only">
-          What services does Primuez offer for AI automation and SaaS development?
+          What services does Primuez offer as a Forward Deployed AI and Full-Stack Systems Engineer?
         </h2>
 
         <p className="text-text-muted mt-4 mb-8 max-w-2xl text-base leading-relaxed font-sans">
-          Every system below is built to eliminate manual work. Select any category blade to expand details and inspect capabilities.
+          From full-stack AI SaaS products and autonomous agents to enterprise ERP integrations — built end-to-end with the right tool for the job. Select any blade to inspect capabilities.
         </p>
 
-        {/* 3D Cyber-Blade Accordion Container */}
         <div ref={containerRef} className="flex flex-col mt-8">
           {SERVICES_CATEGORIES.map((category, index) => (
             <CyberBlade
