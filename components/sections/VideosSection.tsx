@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'motion/react';
 import { Link as IconLink, MonitorPlay } from 'lucide-react';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -20,11 +20,9 @@ function DropCard({ children, delay, initialRotate, color }: DropCardProps) {
   const mouseXSpring = useSpring(x, { stiffness: 180, damping: 22 });
   const mouseYSpring = useSpring(y, { stiffness: 180, damping: 22 });
   
-  // Custom tilt transformations
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [10, -10]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-10, 10]);
 
-  // Spotlight coordinates
   const spotlightX = useMotionValue(0);
   const spotlightY = useMotionValue(0);
 
@@ -33,13 +31,11 @@ function DropCard({ children, delay, initialRotate, color }: DropCardProps) {
     const width = rect.width;
     const height = rect.height;
     
-    // 3D tilt coordinates
     const mouseX = e.clientX - rect.left - width / 2;
     const mouseY = e.clientY - rect.top - height / 2;
     x.set(mouseX / width);
     y.set(mouseY / height);
 
-    // Spotlight coordinates
     spotlightX.set(e.clientX - rect.left);
     spotlightY.set(e.clientY - rect.top);
   }
@@ -72,7 +68,6 @@ function DropCard({ children, delay, initialRotate, color }: DropCardProps) {
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d', willChange: 'transform, opacity' }}
         className="w-full relative group transition-all duration-300"
       >
-        {/* Cursor Spotlight Background */}
         <motion.div 
           className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10"
           style={{ background: spotlightBg }}
@@ -91,20 +86,16 @@ function DropCard({ children, delay, initialRotate, color }: DropCardProps) {
 }
 
 const PHYSICS_CHIPS: { label: string; color: 'cyan' | 'amber' | 'red'; x: string; y: string; delay: number; desktopOnly?: boolean }[] = [
-  // ── Top row: always visible ──────────────────────────────────────
   { label: 'n8n',        color: 'cyan',  x: '2%',  y: '-5%',  delay: 0.10 },
   { label: 'Mistral',    color: 'red',   x: '33%', y: '-5%',  delay: 0.16 },
   { label: 'Supabase',   color: 'amber', x: '62%', y: '-5%',  delay: 0.22 },
   { label: 'Python',     color: 'cyan',  x: '83%', y: '-5%',  delay: 0.28 },
-  // ── Top row: desktop-only extras ────────────────────────────────
   { label: 'LangChain',  color: 'cyan',  x: '17%', y: '-2%',  delay: 0.13, desktopOnly: true },
   { label: 'Pinecone',   color: 'amber', x: '47%', y: '-2%',  delay: 0.19, desktopOnly: true },
   { label: 'Ollama',     color: 'cyan',  x: '72%', y: '-2%',  delay: 0.25, desktopOnly: true },
-  // ── Side edges: desktop-only ────────────────────────────────────
   { label: 'Redis',      color: 'red',   x: '-1%', y: '32%',  delay: 0.34, desktopOnly: true },
   { label: 'Whisper',    color: 'cyan',  x: '89%', y: '32%',  delay: 0.40, desktopOnly: true },
   { label: 'GPT-4',      color: 'red',   x: '89%', y: '62%',  delay: 0.46, desktopOnly: true },
-  // ── Bottom row: always visible ───────────────────────────────────
   { label: 'Docker',     color: 'amber', x: '2%',  y: '103%', delay: 0.52 },
   { label: 'Cloudflare', color: 'amber', x: '33%', y: '103%', delay: 0.56 },
   { label: 'Vercel',     color: 'cyan',  x: '62%', y: '103%', delay: 0.60 },
@@ -159,8 +150,8 @@ export default function VideosSection() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         viewport={{ once: true }}
       >
-        <SectionHeader number="04" command="> ./content --media" title="Video Presentations" />
-      <h2 id="videos-heading" className="sr-only">What YouTube videos and playlists has Primuez published on AI automation?</h2>
+        <SectionHeader number="08" command="> ./content --media" title="Video Presentations" />
+      <h2 id="videos-heading" className="sr-only">What YouTube videos and playlists has Primuez published on AI systems and engineering?</h2>
       <div className="relative mt-12">
         <PhysicsChipsLayer />
         <div className="grid lg:grid-cols-2 gap-8 relative z-0">
@@ -170,9 +161,9 @@ export default function VideosSection() {
             <div className="w-16 h-16 bg-cyan/10 rounded-full flex items-center justify-center mb-6 border border-cyan/20">
               <IconLink className="text-cyan animate-pulse" size={32} />
             </div>
-            <h3 className="text-xl font-bold mb-4 font-sans text-white">Automating Your Business & Playlists</h3>
+            <h3 className="text-xl font-bold mb-4 font-sans text-white">AI Systems &amp; Build Playlists</h3>
             <p className="text-text-muted mb-8 max-w-sm text-sm">
-              Access my curated playlists for complete run-throughs of the autonomous enterprise model, n8n orchestration setups, and advanced system architecture.
+              Access my curated playlists for complete run-throughs of autonomous enterprise architectures, AI agent orchestration, and full-stack system builds.
             </p>
             <a href="https://www.youtube.com/@Primuez/playlists" target="_blank" rel="noopener noreferrer" className="z-20 flex items-center gap-2 font-mono text-sm tracking-widest uppercase border border-cyan bg-cyan/5 text-cyan px-8 py-4 rounded-xl hover:bg-cyan/15 hover:border-cyan/80 transition-all duration-300 shadow-[0_0_15px_rgba(0,240,255,0.1)] hover:shadow-[0_0_25px_rgba(0,240,255,0.2)] backdrop-blur-sm active:scale-95">
               View Playlists
@@ -186,7 +177,7 @@ export default function VideosSection() {
             </div>
             <h3 className="text-xl font-bold mb-4 font-sans text-white">Subscribe to Primuez</h3>
             <p className="text-text-muted mb-8 max-w-sm text-sm">
-              Subscribe for detailed walkthroughs of n8n automation deployments, multi-agent AI setups, and live build sessions from scratch.
+              Subscribe for detailed walkthroughs of production AI deployments, multi-agent architectures, and live full-stack build sessions from scratch.
             </p>
             <a href="https://youtube.com/@Primuez" target="_blank" rel="noopener noreferrer" className="z-20 flex items-center gap-2 font-mono text-sm tracking-widest uppercase border border-red-500/50 hover:border-red-500 text-red-500 px-8 py-4 rounded-xl hover:bg-red-500/10 transition-colors active:scale-95">
               <MonitorPlay size={16} /> Watch Channel

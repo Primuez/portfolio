@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'motion/react';
 import { useScrollTarget } from '@/hooks/use-scroll-target';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -27,7 +27,6 @@ function StackGroup({ title, items, border, isMobile = false, y = 0 }: StackGrou
   const mouseXSpring = useSpring(x, { stiffness: 180, damping: 22 });
   const mouseYSpring = useSpring(yMotion, { stiffness: 180, damping: 22 });
 
-  // Disable 3D tilt on mobile
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], isMobile ? [0, 0] : [6, -6]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], isMobile ? [0, 0] : [-6, 6]);
 
@@ -77,10 +76,8 @@ function StackGroup({ title, items, border, isMobile = false, y = 0 }: StackGrou
         className="flex flex-col p-6 rounded-2xl border border-white/[0.08] bg-[#07090e]/95 backdrop-blur-md h-full
           shadow-[0_12px_40px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden liquid-glass-card group"
       >
-        {/* Double Bezel Design Element */}
         <div className={`absolute inset-[4px] rounded-[14px] border ${innerBezelColor} transition-colors duration-300 pointer-events-none z-10`} />
 
-        {/* 4 Corner Screws / Rivets for Physical Tactility */}
         <div className={`absolute top-3 left-3 w-1.5 h-1.5 rounded-full bg-white/10 ${rivetColor} transition-all duration-300 pointer-events-none z-20 flex items-center justify-center`}>
           <div className="w-[3px] h-[3px] rounded-full bg-black/40"></div>
         </div>
@@ -94,19 +91,16 @@ function StackGroup({ title, items, border, isMobile = false, y = 0 }: StackGrou
           <div className="w-[3px] h-[3px] rounded-full bg-black/40"></div>
         </div>
 
-        {/* Dynamic Cursor Spotlight Glow */}
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 hidden md:block"
           style={{ background: spotlightBg }}
         />
 
-        {/* Title */}
         <div className={`text-xs font-mono uppercase tracking-[0.2em] mb-6 flex items-center justify-between ${textColor} font-bold z-20 relative`}>
           <span>[ {title} ]</span>
           <span className="opacity-40 text-[10px]">0x{items.length.toString(16).toUpperCase()}</span>
         </div>
 
-        {/* List of tools with staggered fade-in */}
         <motion.ul
           className="space-y-4 block z-20 relative"
           initial="hidden"
@@ -126,13 +120,11 @@ function StackGroup({ title, items, border, isMobile = false, y = 0 }: StackGrou
               }}
               className="group/item flex items-center gap-3.5 border-b border-white/[0.02] pb-3.5 last:border-0 last:pb-0 transition-all duration-300 cursor-default"
             >
-              {/* Logo container */}
               <div className="w-9 h-9 flex items-center justify-center rounded-lg bg-white/[0.02] border border-white/[0.04] text-text-muted group-hover/item:text-white group-hover/item:bg-white/[0.05] group-hover/item:border-white/[0.1] group-hover/item:shadow-[0_0_15px_rgba(255,255,255,0.05)] transition-all duration-300 shrink-0">
                 <div className="w-5 h-5 flex items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
                   {item.icon}
                 </div>
               </div>
-              {/* Tool info */}
               <div className="flex-1 min-w-0">
                 <div className={`text-white text-xs font-bold leading-normal transition-colors duration-300 ${textHoverColor} font-sans`}>
                   {item.name}
@@ -150,7 +142,6 @@ function StackGroup({ title, items, border, isMobile = false, y = 0 }: StackGrou
 }
 
 export default function StackSection() {
-  // SVG Icons for the tools - custom crafted for premium aesthetic
   const icons = {
     n8n: (
       <svg className="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -182,18 +173,6 @@ export default function StackSection() {
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
         <polyline points="2 17 12 22 22 17" />
         <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
-    llama: (
-      <svg className="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-    ),
-    ollama: (
-      <svg className="w-5 h-5 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-        <path d="M12 6v12M8 10h8" />
       </svg>
     ),
     cloudflare: (
@@ -246,13 +225,6 @@ export default function StackSection() {
       <svg className="w-5 h-5 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-      </svg>
-    ),
-    js: (
-      <svg className="w-5 h-5 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-        <line x1="9" y1="9" x2="15" y2="15" />
-        <line x1="15" y1="9" x2="9" y2="15" />
       </svg>
     ),
     python: (
@@ -315,13 +287,6 @@ export default function StackSection() {
         <path d="M16 8H8v8h8z" />
       </svg>
     ),
-    onepassword: (
-      <svg className="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        <circle cx="12" cy="16" r="1" />
-      </svg>
-    ),
     oracle: (
       <svg className="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3C6.5 3 3 4.8 3 7s3.5 4 9 4 9-1.8 9-4-3.5-4-9-4z" />
@@ -355,12 +320,12 @@ export default function StackSection() {
   };
 
   const aiTools: Tool[] = [
-    { name: 'n8n Workflow Automation', desc: 'Primary workflows, APIs & auto-triggers', icon: icons.n8n },
+    { name: 'AI Agents & Vector RAG', desc: 'Context retrieval, MCP & autonomous prompt pipelines', icon: icons.agents },
     { name: 'Oracle Cloud & Fusion AI', desc: 'Agentic AI, Agent Studio & OCI Foundations', icon: icons.oracle },
     { name: 'OpenRouter Aggregator', desc: 'Unified LLM access & token cost optimizations', icon: icons.openrouter },
     { name: 'DeepSeek Reasoning', desc: 'Deep-reasoning chain for core decision logic', icon: icons.deepseek },
     { name: 'Mistral & LLaMA3 Weights', desc: 'Open-weight engines for high-speed & local inference', icon: icons.mistral },
-    { name: 'AI Agents & Vector RAG', desc: 'Context retrieval & autonomous prompt pipelines', icon: icons.agents }
+    { name: 'n8n Workflow Orchestration', desc: 'Event-driven workflows, webhooks & auto-triggers', icon: icons.n8n }
   ];
 
   const agentTools: Tool[] = [
@@ -428,11 +393,11 @@ export default function StackSection() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         viewport={{ once: true }}
       >
-        <SectionHeader number="05" command="> ./stack --verbose" title="Technical Arsenal" />
-      <h2 id="stack-heading" className="sr-only">What tools and technologies does Primuez use for AI automation and SaaS development?</h2>
+        <SectionHeader number="09" command="> ./stack --verbose" title="Technical Arsenal" />
+      <h2 id="stack-heading" className="sr-only">What tools and technologies does Primuez use for Forward Deployed AI and full-stack engineering?</h2>
       
       <p className="text-text-muted mt-4 mb-6 max-w-2xl text-base leading-relaxed font-sans">
-        I don&apos;t just read tutorials. Below are the actual tools and technologies running live on my systems, fully customized for enterprise automation.
+        I don&apos;t just read tutorials. Below are the actual tools, runtimes, and infrastructure running live across my production systems.
       </p>
 
       <div className="mt-6">
