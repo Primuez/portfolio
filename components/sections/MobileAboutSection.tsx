@@ -54,7 +54,7 @@ export const MobileAboutSection: React.FC = () => {
 
         {/* Bio Copy */}
         <p className="text-zinc-300 text-xs leading-relaxed font-sans mb-4">
-          Self-taught automation engineer building multi-agent systems and production n8n workflows that eliminate manual work. Shipped live SaaS products (InkTwin &amp; PrimuezSure) — zero theoretical slides, pure deployed code.
+          Forward Deployed AI &amp; Full-Stack Systems Engineer shipping end-to-end SaaS products (InkTwin &amp; PrimuezSure), autonomous multi-agent runtimes, and production infrastructure solo — zero theoretical slides, pure deployed code.
         </p>
 
         {/* Proof of Work Badges */}
@@ -63,7 +63,7 @@ export const MobileAboutSection: React.FC = () => {
             <Zap size={11} /> 10+ Systems 24/7
           </span>
           <span className="bg-amber/10 border border-amber/30 text-amber px-2.5 py-1 rounded-md flex items-center gap-1.5">
-            <Cpu size={11} /> Multi-Agent Architect
+            <Cpu size={11} /> Forward Deployed AI
           </span>
           <span className="bg-white/[0.04] border border-white/10 text-zinc-300 px-2.5 py-1 rounded-md flex items-center gap-1.5">
             <ShieldCheck size={11} className="text-emerald-400" /> BCA · Oracle AI
@@ -121,9 +121,9 @@ export const MobileAboutSection: React.FC = () => {
                 className="grid grid-cols-2 gap-2.5"
               >
                 {[
-                  { icon: <Calendar size={16} className="text-cyan" />, label: 'Experience', value: 'AI Automation', sub: 'Since July 2025' },
+                  { icon: <Calendar size={16} className="text-cyan" />, label: 'Focus', value: 'Forward Deployed AI', sub: 'Production Systems' },
                   { icon: <MapPin size={16} className="text-rose-400" />, label: 'Coordinates', value: 'Raipur, CG', sub: 'India' },
-                  { icon: <GraduationCap size={16} className="text-purple-400" />, label: 'Education', value: 'KPS · SSIPS', sub: 'BCA Foundations' },
+                  { icon: <GraduationCap size={16} className="text-purple-400" />, label: 'Education', value: 'KPS · SSIPS', sub: 'BCA · Self-Taught' },
                   { icon: <Languages size={16} className="text-emerald-400" />, label: 'Languages', value: 'Hindi · English', sub: 'Sindhi (Multi-channel)' },
                 ].map((item, i) => (
                   <div
@@ -203,7 +203,7 @@ export const MobileAboutSection: React.FC = () => {
                 className="space-y-3"
               >
                 <blockquote className="text-white italic text-xs border-l-2 border-cyan/50 pl-3 py-1 leading-relaxed font-sans bg-white/[0.02] rounded-r-lg">
-                  &quot;Self-taught. No CS degree. No team. Everything here was built by directly doing — from central India, one working pipeline at a time.&quot;
+                  &quot;Self-taught systems builder (completing BCA). No team. Everything here was built by directly shipping — from central India, one production system at a time.&quot;
                 </blockquote>
 
                 {/* ASCII Terminal Box */}
@@ -211,7 +211,7 @@ export const MobileAboutSection: React.FC = () => {
                   <div className="text-emerald-400 font-semibold">$&gt; primuez --execute-creed</div>
                   <div>[SUCCESS] PRACTICALITY_OVER_HYPOTHESIS = TRUE</div>
                   <div>[SUCCESS] BARE_METAL_AUTONOMY = ACTIVE</div>
-                  <div className="text-zinc-400">// Raipur Core Integration // रायपुर, छ.ग.</div>
+                  <div className="text-zinc-400">// Raipur Core Integration // Raipur, CG</div>
                   <div className="text-right text-[8px] text-zinc-400 border-t border-white/[0.04] pt-1 mt-1">
                     EXECUTION OVER THEORY // 2026
                   </div>

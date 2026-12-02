@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useTransform, useSpring } from 'motion/react';
 import { useScrollTarget } from '@/hooks/use-scroll-target';
 import { MapPin, GraduationCap, Calendar, Languages, Terminal, Activity, Brain } from 'lucide-react';
@@ -45,9 +45,9 @@ export const AboutSection: React.FC = () => {
 
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 60, damping: 24, restDelta: 0.001 });
 
-  // Dramatic parallax range on desktop
-  const yColA = useTransform(smoothProgress, [0, 1], [-160, 160]);
-  const yColB = useTransform(smoothProgress, [0, 1], [160, -160]);
+  // Bounded parallax range on desktop so Column A never translates upward over the SectionHeader
+  const yColA = useTransform(smoothProgress, [0, 1], [0, 48]);
+  const yColB = useTransform(smoothProgress, [0, 1], [32, -24]);
 
   const springA = useSpring(yColA, { stiffness: 50, damping: 24 });
   const springB = useSpring(yColB, { stiffness: 50, damping: 24 });
@@ -65,19 +65,21 @@ export const AboutSection: React.FC = () => {
       <div className="hidden md:block absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan/5 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="hidden md:block absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-amber/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
-      <SectionHeader number="01" command="> whoami --verbose" title="Architecting Autonomy" />
+      <div className="relative z-20">
+        <SectionHeader number="01" command="> whoami --verbose" title="Architecting Autonomy" />
+      </div>
 
-      {/* ════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════
           Balanced 2-column Bento Grid
-          Column A: Core Identity + System Specs
-          Column B: Live Telemetry + Operator Creed
-          ════════════════════════════════════════════════════ */}
-      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8 mt-10 md:mt-12 z-10 md:[perspective:1200px]">
+          Column A: Operator Creed + System Specs
+          Column B: Core Identity + Live Telemetry
+          ══════════════════════════════════════════════════════ */}
+      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8 mt-12 md:mt-16 z-10 md:[perspective:1200px]">
 
         {/* ╔═══ COLUMN A ═══╗ */}
         <motion.div style={isMobile ? undefined : { y: yA }} className="flex flex-col gap-5 md:gap-8">
 
-          {/* Card A1: Operator Creed — slides in from left */}
+          {/* Card A1: Operator Creed */}
           <motion.div
             variants={cardA1Variants}
             initial="hidden"
@@ -94,7 +96,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <blockquote className="text-white italic text-sm md:text-base border-l-2 border-cyan/40 pl-4 py-1 leading-relaxed font-sans mb-4">
-                &quot;Self-taught. No CS degree. No team. Everything here was built by directly doing — from central India, one working pipeline at a time.&quot;
+                &quot;Self-taught systems builder (completing BCA). No team. Everything here was built by directly shipping — from central India, one production system at a time.&quot;
               </blockquote>
               <p className="text-zinc-200 text-xs md:text-sm leading-relaxed font-sans mb-4">
                 I believe in engineering working blueprints over theoretical ideals. Production deployments should be resilient, scalable, and completely autonomic.
@@ -105,7 +107,7 @@ export const AboutSection: React.FC = () => {
                 <div className="text-emerald-400 font-semibold">$&gt; primuez --execute-creed</div>
                 <div>[SUCCESS] PRACTICALITY_OVER_HYPOTHESIS = TRUE</div>
                 <div>[SUCCESS] BARE_METAL_AUTONOMY = ACTIVE</div>
-                <div className="text-zinc-400">// Raipur Core Integration // रायपुर, छ.ग.</div>
+                <div className="text-zinc-400">// Raipur Core Integration // Raipur, CG</div>
               </div>
 
               <div className="mt-4 md:mt-5 border-t border-white/[0.04] pt-3 font-mono text-[9px] text-zinc-500 text-right">
@@ -114,7 +116,7 @@ export const AboutSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Card A2: System Specs — rises up */}
+          {/* Card A2: System Specs */}
           <motion.div
             variants={cardA2Variants}
             initial="hidden"
@@ -132,9 +134,9 @@ export const AboutSection: React.FC = () => {
 
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4">
                 {[
-                  { icon: <Calendar size={18} strokeWidth={1.2} className="text-cyan" />, label: 'Experience', value: 'AI Automation', sub: 'Since July 2025' },
+                  { icon: <Calendar size={18} strokeWidth={1.2} className="text-cyan" />, label: 'Focus', value: 'Forward Deployed AI', sub: 'Production Systems' },
                   { icon: <MapPin size={18} strokeWidth={1.2} className="text-rose-400" />, label: 'Coordinates', value: 'Raipur, CG, India', sub: 'Raipur Core Center' },
-                  { icon: <GraduationCap size={18} strokeWidth={1.2} className="text-purple-400" />, label: 'Education', value: 'KPS · SSIPS (BCA)', sub: 'Systems Foundations' },
+                  { icon: <GraduationCap size={18} strokeWidth={1.2} className="text-purple-400" />, label: 'Education', value: 'KPS · SSIPS (BCA)', sub: 'Self-Taught Systems' },
                   { icon: <Languages size={18} strokeWidth={1.2} className="text-emerald-400" />, label: 'Dialect Compilers', value: 'Hindi · English · Sindhi', sub: 'Multi-channel' },
                 ].map((item, i) => (
                   <div
@@ -155,7 +157,7 @@ export const AboutSection: React.FC = () => {
         {/* ╔═══ COLUMN B ═══╗ */}
         <motion.div style={{ y: yB }} className="flex flex-col gap-5 md:gap-8">
 
-          {/* Card B2: Core Identity — slides in from right */}
+          {/* Card B2: Core Identity */}
           <motion.div
             variants={cardB2Variants}
             initial="hidden"
@@ -183,7 +185,7 @@ export const AboutSection: React.FC = () => {
 
               <div className="space-y-3 text-zinc-200 text-sm md:text-base leading-relaxed font-sans text-balance">
                 <p>
-                  I operate as a Forward Deployed AI & Full-Stack Systems Engineer. I architect and ship end-to-end applications, modern agent runtimes (Claude Code, Codex, Antigravity), and production infrastructure (Google OAuth, real-time database credit ledgers, and payment rails) entirely solo.
+                  I operate as a Forward Deployed AI &amp; Full-Stack Systems Engineer. I architect and ship end-to-end applications, modern agent runtimes (Claude Code, Codex, Antigravity), and production infrastructure (Google OAuth, real-time database credit ledgers, and payment rails) entirely solo.
                 </p>
                 <p className="text-zinc-300/90 text-xs md:text-sm">
                   I&apos;ve shipped live production SaaS products (PrimuezSure, InkTwin), built autonomous institutional agents for financial and legal due diligence, and designed enterprise backbones. Zero bloat, high execution velocity.
@@ -192,7 +194,7 @@ export const AboutSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Card B1: Live Telemetry — slides in from right */}
+          {/* Card B1: Live Telemetry */}
           <motion.div
             variants={cardB1Variants}
             initial="hidden"
@@ -209,7 +211,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="text-zinc-200 text-sm md:text-base leading-relaxed font-sans mb-4 md:mb-5">
-                I build self-governing networks of automation, replacing expensive human latency loops with highly robust agent architectures. My systems think, execute, and self-correct 24/7.
+                I build self-governing networks of AI systems, replacing expensive human latency loops with resilient full-stack and agentic architectures. My systems think, execute, and self-correct 24/7.
               </div>
 
               {/* Telemetry Status Lines */}

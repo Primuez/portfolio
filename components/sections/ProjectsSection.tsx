@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence, useSpring, useTransform, useInView } from 'motion/react';
-import { useScrollTarget } from '@/hooks/use-scroll-target';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Activity, Layers } from 'lucide-react';
 import { SectionHeader } from '@/components/SectionHeader';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { WorkflowCard } from '@/components/projects/WorkflowCard';
-import { useIsMobile } from '@/hooks/use-mobile';
 
 import { LiquidGlassTitle } from '@/components/ui/liquid-glass-logo';
 import { LiquidGlassParallaxSection } from '@/components/ui/liquid-glass-container';
@@ -76,8 +74,8 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         name: "Autonomous ITC Guard & Vendor Recovery Suite",
         status: "Production Built",
         desc: "Autonomous tax audit and working capital preservation agent. Reconciles purchase ledgers against GSTR-2B to enforce Section 16(2)(aa) compliance, halts payment to defaulting suppliers, and drafts itemized legal recovery notices.",
-        techDetails: "Built in n8n with Gemini 3.8 Flash, fuzzy invoice reconciliation, and penny-rounding tolerance. Queries live vendor GSTIN filings via self-hosted SearXNG, generating CFO audit briefings, withholding schedules, and automated WhatsApp/Email chase notices.",
-        tags: ["n8n", "Gemini 3.8 Flash", "GST Section 16(2)(aa)", "SearXNG", "WhatsApp API", "Autonomous Agent"],
+        techDetails: "Built with Gemini Flash, fuzzy invoice reconciliation, and penny-rounding tolerance. Queries live vendor GSTIN filings via self-hosted SearXNG, generating CFO audit briefings, withholding schedules, and automated WhatsApp/Email chase notices.",
+        tags: ["Autonomous Agent", "Gemini", "GST Section 16(2)(aa)", "SearXNG", "WhatsApp API", "n8n"],
         logoUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=200&h=200&q=80"
       },
       {
@@ -85,23 +83,23 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         status: "Production Built",
         desc: "Autonomous M&A advisory engine for business owners ($2M–$100M ARR) and RIAs. Ingests financial statements to synthesize institutional valuation spreads, comps, and pre-exit estate tax shelters (QSBS, SLAT, GRAT) in 60 seconds.",
         techDetails: "Routes balance sheets and cap tables through Mistral OCR. Couples LangChain deterministic calculators (Rule of 40, concentration risk) with Gemini Pro synthesis. Benchmarks live sector ARR/EBITDA multiples via Composio MCP and SearXNG.",
-        tags: ["n8n", "Mistral OCR", "Composio MCP", "LangChain", "M&A Valuation", "SearXNG"],
+        tags: ["Mistral OCR", "Composio MCP", "LangChain", "M&A Valuation", "SearXNG", "n8n"],
         logoUrl: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=200&h=200&q=80"
       },
       {
         name: "Autonomous Real Estate Due Diligence & Underwriting Agent",
         status: "Production Built",
         desc: "24/7 autonomous underwriting analyst and speed-to-lead conversion engine for brokerages. Ingests property listings to execute institutional underwriting (NOI, Cap Rate, DSCR, cash flow) and cross-monetizes internal inventory within seconds.",
-        techDetails: "Evaluates listing URLs (Zillow/Redfin) via n8n Assistant and self-hosted SearXNG. Runs leveraged debt-service calculations, identifies negative leverage risks, and executes automatic buyer intent scoring (Hot/Warm/Cold) with CRM ingestion.",
-        tags: ["n8n", "SearXNG", "Real Estate AI", "Institutional Underwriting", "Speed-to-Lead", "Autonomous Agent"],
+        techDetails: "Evaluates listing URLs (Zillow/Redfin) via agentic pipelines and self-hosted SearXNG. Runs leveraged debt-service calculations, identifies negative leverage risks, and executes automatic buyer intent scoring (Hot/Warm/Cold) with CRM ingestion.",
+        tags: ["Real Estate AI", "SearXNG", "Institutional Underwriting", "Speed-to-Lead", "Autonomous Agent"],
         logoUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=200&h=200&q=80"
       },
       {
         name: "Voice AI Agent",
         status: "Production Built",
         desc: "A voice-first agent that listens, reasons, and autonomously executes multi-step tasks across your stack while you keep your hands free.",
-        techDetails: "Ties real-time audio WebSockets to TTS and STT engines. Processes incoming commands through n8n tool-calling agents to execute operations across business apps.",
-        tags: ["Voice AI", "LLM", "n8n", "Real-Time"],
+        techDetails: "Ties real-time audio WebSockets to TTS and STT engines. Processes incoming commands through tool-calling agents to execute operations across business apps.",
+        tags: ["Voice AI", "LLM", "WebSockets", "Real-Time"],
         logoUrl: "/voice-ai-agent.webp"
       },
       {
@@ -109,7 +107,7 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         status: "Production Built — 24/7 Active Mesh",
         desc: "Distributed multi-agent pipeline execution mesh running on Linux VPS with real-time telemetry, auto-recovering webhooks, and sub-second Gemini reasoning nodes.",
         techDetails: "Continuous state vector monitoring, Docker container supervision, and live event queue processing. Tracks live invoice OCR, ERP syncs, and legal routing cycles with 99.9% uptime.",
-        tags: ["Multi-Agent Mesh", "Gemini 3.8 Flash", "Docker / VPS", "Real-Time Telemetry", "Autonomous Operations"],
+        tags: ["Multi-Agent Mesh", "Gemini", "Docker / VPS", "Real-Time Telemetry", "Autonomous Operations"],
         bannerUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&h=400&q=80",
         colSpan: "md:col-span-2 lg:col-span-3",
         hasClusterBtn: true
@@ -125,21 +123,21 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
         status: "Built",
         desc: "Automated system that compiles data and builds professional PDF invoices.",
         techDetails: "Pulls order/delivery data from ERP webhooks, formats it according to GST template specifications, compiles the PDF via dynamic HTML-to-PDF APIs, and routes it to WhatsApp/email.",
-        tags: ["n8n", "Node.js", "PDF generation"]
+        tags: ["Node.js", "PDF generation", "n8n"]
       },
       {
         name: "Odoo Eye Attendance",
         status: "Built",
         desc: "AI-powered camera attendance system that logs check-ins directly into Odoo ERP.",
-        techDetails: "Captures face signatures locally on edge cameras, evaluates them using OpenCV, and calls Odoo JSON-RPC API via n8n to log employee attendance in real-time.",
-        tags: ["Odoo ERP", "Computer Vision", "n8n", "Python"]
+        techDetails: "Captures face signatures locally on edge cameras, evaluates them using OpenCV, and calls Odoo JSON-RPC API to log employee attendance in real-time.",
+        tags: ["Odoo ERP", "Computer Vision", "Python", "n8n"]
       },
       {
         name: "The Autonomous Enterprise Blueprint",
         status: "Architecture Blueprint — Available to Build",
         desc: "End-to-end automation architecture designed for manufacturing businesses: IndiaMART lead capture → email verification → Odoo CRM → WhatsApp follow-up → order creation → GST reconciliation.",
         techDetails: "Integrates IndiaMART webhook API, Kickbox email validation, Odoo CRM API calls, WhatsApp Evolution API message queues, Odoo manufacturing order triggers, and daily automated GST ledger reconciliation workflows. Presented at Odoo Business Show, Raipur.",
-        tags: ["n8n", "Odoo ERP", "GST Automation", "IndiaMART", "Enterprise", "Architecture Blueprint"],
+        tags: ["Odoo ERP", "GST Automation", "IndiaMART", "Enterprise", "Architecture Blueprint", "n8n"],
         bannerUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&h=400&q=80",
         colSpan: "md:col-span-2 lg:col-span-3",
         hasCustomBtn: true,
@@ -149,39 +147,17 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
   }
 ];
 
-function ProjectCategoryBlock({ category, index, total }: { category: ProjectCategory; index: number; total: number }) {
+function ProjectCategoryBlock({ category, index }: { category: ProjectCategory; index: number }) {
   const [expanded, setExpanded] = useState(false);
-  const isMobile = useIsMobile();
   const { setModalType } = useUI();
 
-  // Track the scroll of this category relative to the viewport
-  const { ref: cardRef, scrollYProgress } = useScrollTarget<HTMLDivElement>({
-    offset: ["start end", "start start"]
-  });
-
-  // Scale down and fade as the card scrolls up under the next cards
-  const scale = useTransform(scrollYProgress, [0.75, 1], [1, 0.95]);
-  const opacity = useTransform(scrollYProgress, [0.75, 1], [1, 0.88]);
-  const filter = useTransform(scrollYProgress, [0.75, 1], ["brightness(1)", "brightness(0.7)"]);
-
-  const yOffset = index * 24; // cascading layout spacing on desktop
-
-  const motionStyle = isMobile ? {} : {
-    position: 'sticky' as const,
-    top: `${90 + yOffset}px`,
-    scale,
-    opacity,
-    filter
-  };
-
   return (
-    <motion.div 
-      ref={cardRef}
-      style={motionStyle}
-      className="border border-white/10 rounded-2xl bg-[#090b11] backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan/30 shadow-[0_20px_50px_rgba(0,0,0,0.6)] mb-8"
+    <div
+      className="relative border border-white/10 rounded-2xl bg-[#090b11] backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan/30 shadow-[0_20px_50px_rgba(0,0,0,0.6)] mb-8"
     >
       <button 
         onClick={() => setExpanded(!expanded)}
+        aria-expanded={expanded}
         className="w-full p-6 text-left flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-cyan/5 transition-colors select-none min-h-[80px] cursor-pointer"
       >
         <div>
@@ -200,7 +176,7 @@ function ProjectCategoryBlock({ category, index, total }: { category: ProjectCat
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="border-t border-white/5 bg-black/25 overflow-hidden"
           >
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -238,18 +214,17 @@ function ProjectCategoryBlock({ category, index, total }: { category: ProjectCat
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
 export const ProjectsSection: React.FC = () => {
-  const { isMobile } = useUI();
   const [favOpen, setFavOpen] = useState(false);
 
   return (
     <section id="projects" className="pt-16 md:pt-32">
       <LiquidGlassTitle glowColor="rgba(0, 240, 255, 0.25)">
-        <SectionHeader number="02" command="> ./projects --what-i-built" title="What I've Actually Built and Shipped" />
+        <SectionHeader number="03" command="> ./projects --what-i-built" title="What I've Actually Built and Shipped" />
       </LiquidGlassTitle>
       
       <p className="text-text-muted mt-4 mb-8 max-w-2xl text-base leading-relaxed font-sans">
@@ -257,14 +232,13 @@ export const ProjectsSection: React.FC = () => {
       </p>
 
       <LiquidGlassParallaxSection parallaxDistance={30}>
-        {/* Categories Stack with scroll-driven cascading sticky pin on desktop */}
-        <div className={`flex flex-col gap-0 mt-8 ${isMobile ? '' : 'pb-[10vh]'}`}>
+        {/* Non-sticky accordion stack so expanded cards are never obscured by subsequent headers */}
+        <div className="flex flex-col gap-0 mt-8">
           {PROJECT_CATEGORIES.map((category, index) => (
             <ProjectCategoryBlock
               key={index}
               category={category}
               index={index}
-              total={PROJECT_CATEGORIES.length}
             />
           ))}
         </div>

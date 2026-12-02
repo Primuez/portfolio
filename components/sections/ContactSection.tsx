@@ -35,39 +35,18 @@ function SocialIcon({ icon, label, href, highlight }: { icon: React.ReactNode; l
   );
 }
 
-// ---------------------------------------------------------------------------
-// Piece registry for air-hockey collision resolution
-// ---------------------------------------------------------------------------
 interface PieceEntry {
   el: HTMLDivElement;
   controls: ReturnType<typeof useAnimation>;
-  // Base scatter position (re-computed when isMobile changes)
   baseDx: number;
   baseDy: number;
-  // Accumulated push offsets from collisions
   pushX: number;
   pushY: number;
 }
 
-// ---------------------------------------------------------------------------
-// FallingPiece
-//
-// Root-cause fix for "fresh load disappear":
-//   isMobile starts as false (SSR), then flips to true on client.
-//   This changes xs/ys → dx/dy. Adding dx/dy to the useEffect deps means
-//   pieces re-animate to the correct mobile positions automatically, so they
-//   are ALWAYS inside the container when the user first interacts with them.
-//   dragConstraints can then never snap pieces outside visible bounds.
-//
-// Throwing: dragMomentum={true} — pieces glide after release (air hockey feel).
-// Drag props only passed when actually draggable — prevents Framer from
-//   attaching internal gesture handlers that can snap positions on tap.
-// ---------------------------------------------------------------------------
 function FallingPiece({
   children,
-  container,
   collapsed,
-  permanent,
   dx, dy, rotate, delay,
   className = '',
   pieceId,
@@ -76,9 +55,7 @@ function FallingPiece({
   draggable: isDraggable,
 }: {
   children: React.ReactNode;
-  container: React.RefObject<HTMLDivElement | null>;
   collapsed: boolean;
-  permanent: boolean;
   dx: number; dy: number; rotate: number; delay: number;
   className?: string;
   pieceId: string;
@@ -89,20 +66,13 @@ function FallingPiece({
   const controls = useAnimation();
   const elRef = useRef<HTMLDivElement>(null);
 
-  // Register with parent on mount
   useEffect(() => {
     if (elRef.current) onRegister(pieceId, elRef.current, controls, dx, dy);
     return () => onRegister(pieceId, null, controls, dx, dy);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pieceId]);
 
-  // KEY FIX: dx/dy in deps — when isMobile corrects after hydration,
-  // pieces immediately re-animate to the right position
   useEffect(() => {
-    if (permanent) {
-      controls.start({ x: 0, y: 0, rotate: 0, transition: { type: 'spring', stiffness: 120, damping: 22 } });
-      return;
-    }
     if (collapsed) {
       controls.start({
         x: dx, y: dy, rotate,
@@ -111,41 +81,28 @@ function FallingPiece({
     } else {
       controls.start({
         x: 0, y: 0, rotate: 0,
-        transition: { type: 'spring', stiffness: 110, damping: 18, delay: delay * 0.25 },
+        transition: { type: 'spring', stiffness: 110, damping: 18, delay: delay * 0.2 },
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collapsed, permanent, dx, dy]);
+  }, [collapsed, dx, dy]);
 
-  // Also update registry base positions whenever dx/dy change
   useEffect(() => {
     onRegister(pieceId, elRef.current!, controls, dx, dy);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dx, dy]);
 
-  const canDrag = collapsed && isDraggable && !permanent;
+  const canDrag = collapsed && isDraggable;
 
-  // Drag props only spread when actually draggable — prevents Framer
-  // gesture handlers from running when drag is disabled.
-  // Use numeric constraints to avoid Framer Motion crash during viewport resize.
   const dragProps = canDrag ? {
     drag: true as const,
-    dragConstraints: { left: -500, right: 500, top: -350, bottom: 350 },
+    dragConstraints: { left: -320, right: 320, top: -220, bottom: 220 },
     dragMomentum: true,
-    // Lower power = pieces slide further after throw (air hockey)
     dragTransitionPower: 180,
     dragElastic: 0.12,
     whileDrag: { scale: 1.08, zIndex: 50, rotate: 0 },
     onDragEnd: () => onPieceDragEnd(pieceId),
   } : {};
-
-  if (permanent) {
-    return (
-      <motion.div ref={elRef} className={`inline-block select-none pointer-events-auto ${className}`} animate={controls}>
-        {children}
-      </motion.div>
-    );
-  }
 
   return (
     <motion.div
@@ -160,29 +117,18 @@ function FallingPiece({
   );
 }
 
-// ---------------------------------------------------------------------------
-// GravityCollapse
-// ---------------------------------------------------------------------------
 function GravityCollapse({ onContact }: { onContact: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Default assembled on load: zero edge-clipping, full readability & clickability.
+  // Visitors can opt in to the interactive physics scatter Easter egg via the toggle button.
   const [collapsed, setCollapsed] = useState(false);
-  const [reassembling, setReassembling] = useState(false);
-  const [permanent, setPermanent] = useState(false);
   const [copied, setCopied] = useState(false);
-  // Gate: only enable drag after scatter springs have settled
   const [draggable, setDraggable] = useState(false);
-  // Mount guard — viewport enter can fire before useEffect
-  const [mounted, setMounted] = useState(false);
-  const pendingCollapse = useRef(false);
-  const hasTriggered = useRef(false);
 
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isMobile = useIsMobile();
-
-  // Piece registry for air-hockey
   const registry = useRef<Map<string, PieceEntry>>(new Map());
 
   const registerPiece = useCallback((
@@ -202,8 +148,6 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
     }
   }, []);
 
-  // Air-hockey: after drag+momentum settles (~900ms), check hitbox overlaps
-  // and launch overlapping pieces away with a punchy spring
   const handlePieceDragEnd = useCallback((draggedId: string) => {
     setTimeout(() => {
       const dragged = registry.current.get(draggedId);
@@ -214,7 +158,6 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
         if (id === draggedId || !entry.el) return;
         const er = entry.el.getBoundingClientRect();
 
-        // Expand hitbox slightly for satisfying contact feel
         const expandedDr = { left: dr.left - 4, right: dr.right + 4, top: dr.top - 4, bottom: dr.bottom + 4 };
         const hit =
           expandedDr.left < er.right &&
@@ -224,16 +167,13 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
 
         if (!hit) return;
 
-        // Push vector: centre of other piece away from dragged piece
         const cx = (er.left + er.right) / 2 - (dr.left + dr.right) / 2;
         const cy = (er.top + er.bottom) / 2 - (dr.top + dr.bottom) / 2;
         const dist = Math.sqrt(cx * cx + cy * cy) || 1;
-        // Larger force for punchy air-hockey feel
-        const force = 120 + Math.random() * 40;
+        const force = 100 + Math.random() * 35;
         entry.pushX += (cx / dist) * force;
         entry.pushY += (cy / dist) * force;
 
-        // Punchy spring (stiff, low damping = bounces a bit)
         entry.controls.start({
           x: entry.baseDx + entry.pushX,
           y: entry.baseDy + entry.pushY,
@@ -244,22 +184,13 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
   }, []);
 
   useEffect(() => {
-    setMounted(true);
-    if (pendingCollapse.current) setCollapsed(true);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     if (!collapsed) {
       setDraggable(false);
       if (dragTimer.current) clearTimeout(dragTimer.current);
-      // Reset push offsets on reassembly
       registry.current.forEach((e) => { e.pushX = 0; e.pushY = 0; });
     } else {
-      // Enable drag after the scatter spring settles
-      // Slowest piece: delay 0.73 + spring settle ≈ 2.3s total
       if (dragTimer.current) clearTimeout(dragTimer.current);
-      dragTimer.current = setTimeout(() => setDraggable(true), 2350);
+      dragTimer.current = setTimeout(() => setDraggable(true), 1800);
     }
   }, [collapsed]);
 
@@ -271,63 +202,37 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
     });
   }, []);
 
-  const reassemble = useCallback(() => {
-    if (reassembling) return;
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setReassembling(true);
-    setCollapsed(false);
-    timerRef.current = setTimeout(() => {
-      setCollapsed(true);
-      setReassembling(false);
-    }, 2800);
-  }, [reassembling]);
-
-  const keepAssembled = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setReassembling(false);
-    setCollapsed(false);
-    setPermanent(true);
-  }, []);
-
   useEffect(() => () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
     if (copyRef.current) clearTimeout(copyRef.current);
     if (dragTimer.current) clearTimeout(dragTimer.current);
   }, []);
 
-  // Scale factors — these recompute when isMobile corrects after hydration.
-  // Since xs/ys change → dx/dy change → FallingPiece effect re-runs → pieces
-  // re-animate to correct positions. No more out-of-bounds pieces on mobile.
-  const xs = isMobile ? 0.4 : 1;
-  const ys = isMobile ? 0.55 : 1;
+  const xs = isMobile ? 0.35 : 0.75;
+  const ys = isMobile ? 0.45 : 0.75;
 
-  // Heading words: ALL POSITIVE dy (start near container top ~48px,
-  // negative dy would clip above overflow boundary)
-  // Socials: start at y≈390, so negative dy (going up) is safe
   const PIECES = [
-    { id: 'w0', dx: -140 * xs, dy: 200 * ys,  rot: -14, delay: 0.00 },
-    { id: 'w1', dx:  350 * xs, dy: 150 * ys,  rot:  10, delay: 0.06 },
-    { id: 'w2', dx: -200 * xs, dy: 380 * ys,  rot:  -8, delay: 0.12 },
-    { id: 'w3', dx:   30 * xs, dy: 460 * ys,  rot:  15, delay: 0.18 },
-    { id: 'sub', dx:   0 * xs, dy: 200 * ys,  rot:  -5, delay: 0.28 },
-    { id: 'btn', dx:  300 * xs, dy: 170 * ys, rot:  10, delay: 0.38 },
-    { id: 'eml', dx: -220 * xs, dy: 230 * ys, rot:  -9, delay: 0.46 },
-    { id: 's0', dx: -188 * xs, dy: -280 * ys, rot: -22, delay: 0.55 },
-    { id: 's1', dx:  500 * xs, dy: -280 * ys, rot:  14, delay: 0.58 },
-    { id: 's2', dx: -148 * xs, dy:   30 * ys, rot:  -9, delay: 0.61 },
-    { id: 's3', dx:   12 * xs, dy:  180 * ys, rot:  25, delay: 0.64 },
-    { id: 's4', dx:  300 * xs, dy:   55 * ys, rot: -17, delay: 0.67 },
-    { id: 's5', dx:  -58 * xs, dy: -150 * ys, rot:  11, delay: 0.70 },
-    { id: 's6', dx:   12 * xs, dy: -200 * ys, rot: -20, delay: 0.73 },
-    { id: 'c15', dx: -100 * xs, dy: -120 * ys, rot:   8, delay: 0.76 },
-    { id: 'c30', dx:  220 * xs, dy: -120 * ys, rot: -12, delay: 0.79 },
+    { id: 'w0', dx: -90 * xs, dy: 120 * ys,  rot: -12, delay: 0.00 },
+    { id: 'w1', dx:  180 * xs, dy: 90 * ys,  rot:  9,  delay: 0.05 },
+    { id: 'w2', dx: -120 * xs, dy: 210 * ys, rot:  -7, delay: 0.10 },
+    { id: 'w3', dx:   20 * xs, dy: 250 * ys, rot:  12, delay: 0.15 },
+    { id: 'sub', dx:   0 * xs, dy: 110 * ys, rot:  -4, delay: 0.22 },
+    { id: 'btn', dx:  160 * xs, dy: 100 * ys, rot: 8,  delay: 0.28 },
+    { id: 'eml', dx: -130 * xs, dy: 130 * ys, rot: -7, delay: 0.34 },
+    { id: 's0', dx: -120 * xs, dy: -160 * ys, rot: -18, delay: 0.40 },
+    { id: 's1', dx:  220 * xs, dy: -150 * ys, rot:  12, delay: 0.43 },
+    { id: 's2', dx: -90 * xs, dy:   20 * ys, rot:  -8, delay: 0.46 },
+    { id: 's3', dx:   10 * xs, dy:  90 * ys, rot:  20, delay: 0.49 },
+    { id: 's4', dx:  170 * xs, dy:   35 * ys, rot: -14, delay: 0.52 },
+    { id: 's5', dx:  -40 * xs, dy: -90 * ys, rot:  10, delay: 0.55 },
+    { id: 's6', dx:   10 * xs, dy: -120 * ys, rot: -16, delay: 0.58 },
+    { id: 'c15', dx: -70 * xs, dy: -75 * ys, rot:   7, delay: 0.61 },
+    { id: 'c30', dx:  140 * xs, dy: -75 * ys, rot: -10, delay: 0.64 },
   ];
 
   const fp = (id: string) => {
     const p = PIECES.find((x) => x.id === id)!;
     return {
-      container: containerRef,
-      collapsed, permanent,
+      collapsed,
       dx: p.dx, dy: p.dy, rotate: p.rot, delay: p.delay,
       pieceId: id,
       onRegister: registerPiece,
@@ -337,70 +242,35 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
   };
 
   return (
-    // overflow-hidden prevents thrown pieces from expanding the document scroll height
     <div
       ref={containerRef}
-      className={`relative overflow-hidden ${permanent ? '' : 'min-h-[72vh] md:min-h-[82vh]'}`}
-      onMouseEnter={undefined}
+      className={`relative overflow-hidden ${collapsed ? 'min-h-[72vh] md:min-h-[82vh]' : ''}`}
     >
-      {/* viewport trigger — separate element so it doesn't conflict with containerRef */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        onViewportEnter={() => {
-          if (permanent || hasTriggered.current) return;
-          hasTriggered.current = true;
-          if (mounted) setCollapsed(true);
-          else pendingCollapse.current = true;
-        }}
-        viewport={{ amount: 0.28, once: true }}
-      />
+      {/* Opt-in physics toggle */}
+      <div className="flex justify-center pt-2 pb-2 relative z-[60]">
+        <button
+          onClick={() => setCollapsed((c) => !c)}
+          className="font-mono text-[10px] uppercase tracking-[0.2em] px-4 py-2 border border-white/15 bg-bg/80 backdrop-blur-md text-text-muted hover:border-cyan/50 hover:text-cyan transition-colors rounded-md cursor-pointer flex items-center gap-2"
+        >
+          <span className={`inline-block w-1.5 h-1.5 rounded-full ${collapsed ? 'bg-amber animate-pulse' : 'bg-cyan/60'}`} />
+          {collapsed ? 'Reassemble Section' : 'Drop Gravity (Interactive)'}
+        </button>
+      </div>
 
-      {/* Control buttons — top-centre, appear after scatter finishes */}
-      <AnimatePresence>
-        {collapsed && !permanent && (
-          <motion.div
-            key="ctrls"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ delay: 1.2, duration: 0.4 }}
-            className="absolute left-1/2 -translate-x-1/2 top-3 md:top-4 z-[60] flex flex-col items-center gap-2 pointer-events-auto"
-          >
-            <button
-              onClick={reassemble}
-              disabled={reassembling}
-              className="font-mono text-xs uppercase tracking-[0.25em] px-5 py-3 border border-cyan/40 bg-bg/80 backdrop-blur-md text-cyan hover:bg-cyan hover:text-bg transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(0,240,255,0.15)] flex items-center gap-2"
-            >
-              <span className={`inline-block w-2 h-2 rounded-full ${reassembling ? 'bg-amber animate-pulse' : 'bg-cyan'}`} />
-              {reassembling ? 'Rebuilding...' : 'Reassemble Section'}
-            </button>
-            <button
-              onClick={keepAssembled}
-              className="font-mono text-xs uppercase tracking-[0.25em] px-5 py-3 border border-white/20 bg-bg/80 backdrop-blur-md text-white/60 hover:border-white/50 hover:text-white transition-colors shadow-[0_0_20px_rgba(255,255,255,0.05)] flex items-center gap-2"
-            >
-              <span className="inline-block w-2 h-2 rounded-full bg-white/40" />
-              &gt; Keep it assembled
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Content — pointer-events-none only in the transitional assembled state
-          (collapsed=false, not permanent). When collapsed or permanent,
-          pieces handle their own pointer-events. */}
-      <div className={`text-center pt-12 ${!collapsed && !permanent ? 'pointer-events-none' : ''}`}>
+      {/* Content */}
+      <div className="text-center pt-8">
         {/* Heading */}
         <div className="text-3xl md:text-5xl font-bold mb-6 flex flex-wrap justify-center gap-x-2.5 md:gap-x-4 gap-y-2 leading-tight text-white">
           <FallingPiece {...fp('w0')}><span>Ready</span></FallingPiece>
-          <FallingPiece {...fp('w1')}><span>to stop</span></FallingPiece>
-          <FallingPiece {...fp('w2')}><span>doing this</span></FallingPiece>
-          <FallingPiece {...fp('w3')} className="text-cyan"><span>manually?</span></FallingPiece>
+          <FallingPiece {...fp('w1')}><span>to ship</span></FallingPiece>
+          <FallingPiece {...fp('w2')}><span>production</span></FallingPiece>
+          <FallingPiece {...fp('w3')} className="text-cyan"><span>AI systems?</span></FallingPiece>
         </div>
 
-        {/* Subtitle */}
+        {/* Subtitle — matches actual 15-min and 30-min Cal.com links */}
         <FallingPiece {...fp('sub')}>
           <p className="text-text-muted max-w-2xl mx-auto px-4 bg-bg/40 backdrop-blur-sm rounded-md py-2 font-mono text-xs uppercase tracking-wider">
-            Book a free 20-min call. I&apos;ll tell you exactly what to automate and how long it&apos;ll take.
+            Book a free 15-min quick chat or 30-min scope call. I&apos;ll map out what to build and how long it&apos;ll take.
           </p>
         </FallingPiece>
 
@@ -437,8 +307,8 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
           </FallingPiece>
         </div>
 
-        {/* Socials */}
-        <div className="mt-8 pb-32 md:pb-16 flex flex-wrap justify-center gap-2.5 sm:gap-3 md:gap-4 max-w-xs sm:max-w-md md:max-w-xl mx-auto px-4">
+        {/* Socials — widened container so all 9 icons sit cleanly on 1 desktop row (no orphaned UW icon) */}
+        <div className="mt-8 pb-20 md:pb-16 flex flex-wrap justify-center gap-2.5 sm:gap-3 md:gap-4 max-w-xs sm:max-w-lg md:max-w-3xl mx-auto px-4">
           {[
             { id: 'c15', icon: <span className="font-mono font-bold text-base leading-none text-cyan">15</span>, label: '15-Min Quick Chat', href: 'https://cal.com/prime-s/15min', highlight: true },
             { id: 'c30', icon: <span className="font-mono font-bold text-base leading-none text-amber">30</span>, label: '30-Min Scope Call', href: 'https://cal.com/prime-s/30min', highlight: true },
@@ -457,15 +327,7 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
         </div>
       </div>
 
-      {/* Bottom gradient — only in non-permanent state */}
-      {!permanent && !collapsed && (
-        <>
-          <div className="pointer-events-none absolute inset-x-0 bottom-[200px] h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-[200px] h-16 bg-gradient-to-t from-cyan/[0.04] to-transparent" />
-        </>
-      )}
-
-      {/* Footer is now the literal boundary for GravityCollapse pieces */}
+      {/* Footer */}
       <footer aria-label="Site footer" className="border-t border-white/[0.06] bg-bg relative z-10 opacity-100 pointer-events-auto">
         <div className="w-full px-4 sm:px-6 md:px-12 py-12 md:py-16">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
@@ -477,7 +339,7 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
                   </LiquidGlassLogo>
                 </ShaderLogoGlow>
               </span>
-              <span className="font-mono text-xs text-text-muted">AI Systems & Autonomous Workflows</span>
+              <span className="font-mono text-xs text-text-muted">Forward Deployed AI &amp; Full-Stack Systems</span>
               <a href="mailto:contact@primuez.in" className="font-mono text-xs text-cyan hover:underline mt-1">contact@primuez.in</a>
             </div>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 font-mono text-xs text-text-muted">
@@ -513,9 +375,9 @@ export default function ContactSection() {
         viewport={{ once: true, amount: 0.05 }}
         style={{ willChange: 'transform, opacity' }}
       >
-        <SectionHeader number="10" command="> ./contact --init" title="Connect" center />
+        <SectionHeader number="12" command="> ./contact --init" title="Connect" center />
         <h2 id="contact-heading" className="sr-only">
-          How can you get in touch with Primuez to start an AI automation project?
+          How can you get in touch with Primuez to start an AI systems or full-stack project?
         </h2>
 
         <GravityCollapse onContact={() => { trackEvent('click_contact_form'); setModalType('form'); }} />

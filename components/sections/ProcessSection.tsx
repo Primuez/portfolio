@@ -7,20 +7,20 @@ import { HowWeWorkBackground } from '@/components/HowWeWorkBackground';
 import { SectionHeader } from '@/components/SectionHeader';
 
 const STEPS = [
-  { step: '01', title: 'Discovery', desc: "You describe your goal or the process that's slowing you down.", icon: '◎' },
+  { step: '01', title: 'Discovery', desc: "You describe your goal or the bottleneck slowing you down.", icon: '◎' },
   { step: '02', title: 'Proposal', desc: 'I send a clear scope with a fixed price. No hourly surprises. (1–2 days)', icon: '▤' },
-  { step: '03', title: 'Build & Iterate', desc: 'I build in small iterations and share progress with you throughout.', icon: '⟳' },
-  { step: '04', title: 'Handover', desc: 'Live system + full documentation + a training session so you own it completely.', icon: '↗' },
-  { step: '05', title: 'Support', desc: '30 days of free bug fixes and adjustments included after launch.', icon: '❖' },
+  { step: '03', title: 'Build & Iterate', desc: 'I ship in tight iterations and share live progress with you throughout.', icon: '⟳' },
+  { step: '04', title: 'Handover', desc: 'Live system + repo ownership + full documentation + a training session.', icon: '↗' },
+  { step: '05', title: 'Support', desc: '30–60 days of free bug fixes included after launch depending on tier.', icon: '❖' },
 ];
 
-function ProcessStep({ step, title, desc, icon, isLast }: { step: string; title: string; desc: string; icon: string; isLast?: boolean }) {
+function ProcessStep({ step, title, desc, icon }: { step: string; title: string; desc: string; icon: string; isLast?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '-15% 0px -15% 0px', once: true });
 
   return (
     <div ref={ref} className="relative flex items-start gap-0">
-      {/* ── Mobile left track: badge only (line is in the parent container) ── */}
+      {/* Mobile left track */}
       <div className="flex md:hidden flex-col items-center mr-4 mt-0.5 shrink-0">
         <motion.div
           animate={inView
@@ -34,7 +34,7 @@ function ProcessStep({ step, title, desc, icon, isLast }: { step: string; title:
         </motion.div>
       </div>
 
-      {/* ── Desktop spine dot ── */}
+      {/* Desktop spine dot */}
       <div
         className={`hidden md:block absolute left-5 top-5 w-4 h-4 rounded-full border-2 transition-all duration-500 ${
           inView
@@ -103,18 +103,15 @@ export default function ProcessSection() {
       >
         <HowWeWorkBackground />
         <div ref={processRef} className="relative z-10">
-          <SectionHeader number="03.1" command="> ./process --steps" title="How We Usually Work Together" />
+          <SectionHeader number="05" command="> ./process --steps" title="How We Usually Work Together" />
           <h2 id="process-heading" className="sr-only">How does the Primuez project engagement process work from discovery to handover?</h2>
           <div className="mt-12 relative max-w-3xl">
-            {/* Unified responsive spine line — background guide */}
             <div className="absolute left-3.5 md:left-7 top-3.5 md:top-10 bottom-3.5 md:bottom-10 w-px bg-white/[0.08] -translate-x-1/2 md:translate-x-0" />
-            {/* Unified responsive spine line — scroll-fill progress */}
             <motion.div
               className="absolute left-3.5 md:left-7 top-3.5 md:top-10 bottom-3.5 md:bottom-10 w-px bg-gradient-to-b from-cyan via-cyan/60 to-cyan/10 -translate-x-1/2 md:translate-x-0"
               style={{ scaleY: lineScale, transformOrigin: 'top', willChange: 'transform' }}
             />
 
-            {/* Steps */}
           <div className="space-y-8 md:space-y-10">
             {STEPS.map(({ step, title, desc, icon }, idx) => (
               <ProcessStep key={step} step={step} title={title} desc={desc} icon={icon} isLast={idx === STEPS.length - 1} />

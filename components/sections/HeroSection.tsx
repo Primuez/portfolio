@@ -36,73 +36,55 @@ export const HeroSection: React.FC = () => {
         <HexShaderBackground />
       </div>
 
-      {/* Main Container: Focused Clean Layout */}
+      {/* Main Container: Immediate First Paint (no opacity: 0 SSR blank-screen delay) */}
       <div className="max-w-3xl relative z-10">
-            <motion.a
+            <a
               href="#projects"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0, ease: [0.16, 1, 0.3, 1] }}
               className="font-mono text-amber/80 text-xs md:text-sm mb-3 flex items-center gap-2 hover:text-amber transition-colors duration-200 py-1"
             >
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span className="opacity-80">Explore live production SaaS apps &amp; agent architectures &rarr;</span>
-            </motion.a>
+            </a>
             
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="h-8 md:h-9 mb-2 md:mb-3 font-mono text-xl md:text-2xl text-cyan flex items-center overflow-hidden"
             >
               <span className="opacity-70 mr-2 text-text-muted select-none">&gt;</span>
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={phraseIndex}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {phrases[phraseIndex]}
                 </motion.span>
               </AnimatePresence>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            <h1
               className="text-[2.15rem] md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] mb-4 md:mb-5 tracking-tight"
             >
               <LiquidGlassTitle>
                 Forward Deployed AI <br/>
                 <ShaderIridescentText as="span" className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold">&amp; Full-Stack Product Engineer.</ShaderIridescentText>
               </LiquidGlassTitle>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            <p
               className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mb-3 leading-relaxed font-sans text-balance"
             >
               I architect, build, and deploy production AI applications, agent harnesses (Claude Code, Codex, Antigravity), and full-stack systems with Google Auth, database credit ledgers, and payment rails — shipped solo with zero bloat.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="font-mono text-xs text-amber/95 mb-5 md:mb-6 border-l border-amber/40 pl-3 leading-relaxed max-w-2xl"
             >
               PrimuezSure &amp; InkTwin — live full-stack SaaS products built end-to-end by one person.
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="flex flex-col sm:flex-row gap-3 md:gap-4 mb-4"
             >
               <a 
@@ -128,12 +110,9 @@ export const HeroSection: React.FC = () => {
               >
                 <Download size={16} /> Resume
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="flex flex-col gap-2.5 max-w-xl mb-5 border border-white/5 bg-panel/35 p-4 rounded-xl backdrop-blur-sm relative z-20"
             >
               <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">[ OR SCHEDULE A DIRECT CALL ]</p>
@@ -160,12 +139,9 @@ export const HeroSection: React.FC = () => {
               <p className="text-zinc-400 text-xs mt-0.5 text-center min-[480px]:text-left font-sans leading-normal">
                 Prefer a quick call? No sales pitch — just scope your project.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="flex flex-wrap gap-2.5 font-mono text-xs"
             >
               <span className="bg-panel/80 border border-white/10 text-text-muted px-3 py-1.5 rounded-md flex items-center gap-2 text-[11px]">
@@ -174,7 +150,7 @@ export const HeroSection: React.FC = () => {
               <span className="bg-panel/80 border border-white/10 text-text-muted px-3 py-1.5 rounded-md flex items-center gap-2 text-[11px]">
                 <Terminal size={13} className="text-cyan/70" /> 10+ Systems Running 24/7
               </span>
-            </motion.div>
+            </div>
       </div>
     </section>
   );

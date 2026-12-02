@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { motion, useTransform, AnimatePresence, MotionValue } from 'motion/react';
-import { useScrollTarget } from '@/hooks/use-scroll-target';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle2, ChevronDown, ExternalLink } from 'lucide-react';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useUI } from '@/lib/contexts/UIContext';
@@ -13,7 +12,7 @@ function CVAccordion({ title, children }: { title: string; children: React.React
     <div className="bg-panel border border-cyan/10 rounded-lg overflow-hidden transition-all duration-300">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-4 flex items-center justify-between text-left hover:bg-cyan/5 transition-colors"
+        className="w-full p-4 flex items-center justify-between text-left hover:bg-cyan/5 transition-colors cursor-pointer"
       >
         <div className="flex items-center gap-3">
           <CheckCircle2 className={`shrink-0 transition-colors ${isOpen ? 'text-amber' : 'text-cyan'}`} size={18} />
@@ -37,84 +36,6 @@ function CVAccordion({ title, children }: { title: string; children: React.React
   );
 }
 
-function RubiksCredentials({ children }: { children: React.ReactNode }) {
-  const { isMobile } = useUI();
-  const { ref, scrollYProgress } = useScrollTarget<HTMLDivElement>({
-    offset: ['start end', 'start 25%'],
-  });
-
-  const cols = [
-    { dir: -1, speed: 1.4, delay: 0.00, label: 'RESOLVING' },
-    { dir:  1, speed: 1.0, delay: 0.06, label: 'SHUFFLE' },
-    { dir: -1, speed: 1.7, delay: 0.02, label: 'ALIGN' },
-    { dir:  1, speed: 1.2, delay: 0.10, label: 'SCAN' },
-    { dir: -1, speed: 1.1, delay: 0.04, label: 'SYNC' },
-    { dir:  1, speed: 1.5, delay: 0.08, label: 'LOCK' },
-    { dir: -1, speed: 1.3, delay: 0.01, label: 'READY' },
-  ];
-
-  return (
-    <div ref={ref} className="relative w-full max-w-5xl mx-auto mt-12">
-      {children}
-        <div className="absolute inset-0 pointer-events-none flex z-20 overflow-hidden rounded-md">
-          {cols.map((c, i) => (
-            <RubiksColumn key={i} progress={scrollYProgress} {...c} />
-          ))}
-        </div>
-    </div>
-  );
-}
-
-function RubiksColumn({
-  progress,
-  dir,
-  speed,
-  delay,
-  label,
-}: {
-  progress: MotionValue<number>;
-  dir: number;
-  speed: number;
-  delay: number;
-  label: string;
-}) {
-  const start = delay;
-  const end = Math.min(0.98, delay + 1 / speed);
-  const y = useTransform(progress, [start, end], ['0%', `${dir * 115}%`]);
-  const opacity = useTransform(progress, [end - 0.08, end], [1, 0]);
-
-  return (
-    <motion.div
-      style={{ y, opacity, flex: '1 1 0' }}
-      className="relative bg-bg border-r border-cyan/15 last:border-0"
-    >
-      <div
-        className="absolute left-0 right-0 top-0 h-12"
-        style={{
-          background:
-            dir === 1
-              ? 'linear-gradient(to bottom, rgba(0,240,255,0.18), transparent)'
-              : 'linear-gradient(to bottom, transparent, transparent)',
-        }}
-      />
-      <div
-        className="absolute left-0 right-0 bottom-0 h-12"
-        style={{
-          background:
-            dir === -1
-              ? 'linear-gradient(to top, rgba(0,240,255,0.18), transparent)'
-              : 'linear-gradient(to top, transparent, transparent)',
-        }}
-      />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="font-mono text-[9px] text-cyan/40 tracking-[0.4em] -rotate-90 whitespace-nowrap select-none">
-          [ {label} ]
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function CredentialsSection() {
   const { setCertData, setModalType } = useUI();
   const openCert = (data: { title: string; issuer: string; date: string; id: string; pdfUrl?: string }) => {
@@ -135,10 +56,10 @@ export default function CredentialsSection() {
         viewport={{ once: true, amount: 0.05 }}
         style={{ willChange: 'transform, opacity' }}
       >
-        <SectionHeader number="06" command="> ./credentials --verified" title="Credentials & Hackathons" />
-      <h2 id="creds-heading" className="sr-only">What certifications and hackathon awards has Primuez earned in AI and automation?</h2>
+        <SectionHeader number="10" command="> ./credentials --verified" title="Credentials & Hackathons" />
+      <h2 id="creds-heading" className="sr-only">What certifications and hackathon awards has Primuez earned in AI and systems engineering?</h2>
       
-      <RubiksCredentials>
+      <div className="relative w-full max-w-5xl mx-auto mt-12">
         <div className="grid md:grid-cols-2 gap-8 relative z-10">
           <div className="flex flex-col gap-4">
             <h3 className="text-amber uppercase font-mono tracking-widest text-sm mb-2 pl-2 border-l-2 border-amber">[ CERTIFICATIONS ]</h3>
@@ -450,11 +371,11 @@ export default function CredentialsSection() {
           </div>
           
           <div className="flex flex-col gap-4">
-            <h3 className="text-cyan uppercase font-mono tracking-widest text-sm mb-2 pl-2 border-l-2 border-cyan">[ HACKATHONS & EVENTS ]</h3>
+            <h3 className="text-cyan uppercase font-mono tracking-widest text-sm mb-2 pl-2 border-l-2 border-cyan">[ HACKATHONS &amp; EVENTS ]</h3>
             
             <CVAccordion title="Odoo Business Show — Presenter">
               <p className="text-sm text-text-muted mb-2"><strong>March 18, 2026 · Hotel Babylon Inn, Raipur</strong></p>
-              <p className="text-sm text-text-muted">Presented &quot;The Autonomous Enterprise&quot; architecture mapping IndiaMART webhooks to Odoo ERP via n8n.</p>
+              <p className="text-sm text-text-muted">Presented &quot;The Autonomous Enterprise&quot; architecture mapping IndiaMART webhooks to Odoo ERP.</p>
             </CVAccordion>
 
             <CVAccordion title="Rilo Hackathon 2026">
@@ -466,11 +387,11 @@ export default function CredentialsSection() {
             </CVAccordion>
             
             <CVAccordion title="Arc Hackathon — Agentic Commerce">
-              <p className="text-sm text-text-muted mt-2">Built <strong>Primuez Guard</strong> — autonomous trust verification agent.</p>
+              <p className="text-sm text-text-muted mt-2">Built <strong>Primuez Guard</strong> — autonomous invoice-fraud &amp; vendor trust verification agent.</p>
             </CVAccordion>
           </div>
         </div>
-      </RubiksCredentials>
+      </div>
       </motion.div>
     </section>
   );
