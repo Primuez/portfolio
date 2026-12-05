@@ -35,6 +35,129 @@ function SocialIcon({ icon, label, href, highlight }: { icon: React.ReactNode; l
   );
 }
 
+function GravityLever({
+  pulled,
+  onToggle,
+}: {
+  pulled: boolean;
+  onToggle: () => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={pulled}
+      aria-label={pulled ? 'Pull lever back up to restore section' : 'Do not touch the lever'}
+      onClick={onToggle}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={`group relative inline-flex items-center gap-3.5 sm:gap-4 pl-3 pr-4 sm:pl-3.5 sm:pr-5 py-2.5 rounded-xl border bg-[#0d111a]/90 backdrop-blur-md cursor-pointer select-none overflow-hidden transition-[border-color,box-shadow,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-cyan focus-visible:outline-offset-4 ${
+        pulled
+          ? 'border-cyan/45 hover:border-cyan/80 shadow-[0_10px_30px_rgba(0,240,255,0.14),inset_0_1px_0_rgba(255,255,255,0.08)]'
+          : 'border-amber/35 hover:border-amber/70 shadow-[0_10px_30px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_10px_34px_rgba(245,166,35,0.18),inset_0_1px_0_rgba(255,255,255,0.09)]'
+      }`}
+    >
+      {/* Top caution hazard stripe */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[3px] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          backgroundImage: pulled
+            ? 'repeating-linear-gradient(-45deg, #00f0ff 0px, #00f0ff 6px, #0a0a0f 6px, #0a0a0f 12px)'
+            : 'repeating-linear-gradient(-45deg, #f5a623 0px, #f5a623 6px, #0a0a0f 6px, #0a0a0f 12px)',
+        }}
+      />
+
+      {/* Corner housing rivets */}
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 w-1 h-1 rounded-full bg-white/15" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 w-1 h-1 rounded-full bg-white/15" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 left-2 w-1 h-1 rounded-full bg-white/15" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-2 w-1 h-1 rounded-full bg-white/15" />
+
+      {/* Recessed mechanical lever bay */}
+      <div
+        aria-hidden="true"
+        className="relative w-11 h-14 rounded-lg bg-[#05070c] border border-white/10 shadow-[inset_0_3px_10px_rgba(0,0,0,0.95)] flex items-center justify-center shrink-0"
+      >
+        {/* Subtle top/bottom position ticks */}
+        <span className={`absolute top-1.5 w-3 h-[1.5px] rounded-full transition-colors duration-300 ${!pulled ? 'bg-red-500/70' : 'bg-white/10'}`} />
+        <span className={`absolute bottom-1.5 w-3 h-[1.5px] rounded-full transition-colors duration-300 ${pulled ? 'bg-cyan/80' : 'bg-white/10'}`} />
+
+        {/* Vertical track slot */}
+        <div className="w-2.5 h-9 rounded-full bg-black border border-white/[0.07] shadow-[inset_0_2px_6px_rgba(0,0,0,1)]" />
+
+        {/* Center brushed-steel pivot collar */}
+        <div className="absolute w-4 h-2.5 rounded-[3px] bg-gradient-to-b from-zinc-500 via-zinc-700 to-zinc-900 border border-white/15 shadow-[0_1px_3px_rgba(0,0,0,0.85)]" />
+
+        {/* Animated metallic lever shaft */}
+        <motion.div
+          animate={{
+            y: pulled ? 7 : hovered ? -6 : -7,
+            scaleY: pulled ? 1 : hovered ? 0.92 : 1,
+          }}
+          transition={{ type: 'spring', stiffness: 460, damping: 24, mass: 0.85 }}
+          className="absolute w-1.5 h-4 rounded-full bg-gradient-to-r from-zinc-400 via-zinc-100 to-zinc-500 shadow-[0_0_6px_rgba(0,0,0,0.9)]"
+        />
+
+        {/* Animated tactile lever knob */}
+        <motion.div
+          animate={{
+            y: pulled ? 15 : hovered ? -12 : -15,
+            scale: hovered ? 1.06 : 1,
+          }}
+          transition={{ type: 'spring', stiffness: 420, damping: 19, mass: 0.9 }}
+          className="absolute w-[22px] h-[22px] rounded-full border border-white/25"
+          style={{
+            background: pulled
+              ? 'radial-gradient(circle at 34% 30%, #a5f3fc 0%, #00f0ff 38%, #0284c7 82%, #082f49 100%)'
+              : 'radial-gradient(circle at 34% 30%, #fca5a5 0%, #ef4444 38%, #b91c1c 82%, #450a0a 100%)',
+            boxShadow: pulled
+              ? '0 0 14px rgba(0, 240, 255, 0.55), 0 4px 8px rgba(0, 0, 0, 0.85)'
+              : '0 0 14px rgba(239, 68, 68, 0.55), 0 4px 8px rgba(0, 0, 0, 0.85)',
+          }}
+        >
+          {/* Specular highlight */}
+          <span className="absolute top-[3px] left-[4px] w-2 h-1.5 rounded-full bg-white/60 blur-[0.5px]" />
+        </motion.div>
+      </div>
+
+      {/* Warning nameplate */}
+      <div className="flex flex-col items-start text-left">
+        <div className="flex items-center gap-1.5 mb-0.5">
+          <span
+            className={`inline-block w-1.5 h-1.5 rounded-full ${
+              pulled
+                ? 'bg-cyan animate-pulse shadow-[0_0_8px_rgba(0,240,255,0.9)]'
+                : 'bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.9)]'
+            }`}
+          />
+          <span
+            className={`font-mono text-[9px] uppercase tracking-[0.22em] transition-colors duration-300 ${
+              pulled ? 'text-cyan/80' : 'text-amber/80'
+            }`}
+          >
+            {pulled ? 'GRAVITY // OFFLINE' : 'CAUTION // LOCKED'}
+          </span>
+        </div>
+
+        <span
+          className={`font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
+            pulled ? 'text-cyan' : 'text-white group-hover:text-amber'
+          }`}
+        >
+          {pulled ? 'Told You Not To' : 'Do Not Touch The Lever'}
+        </span>
+
+        <span className="font-mono text-[10px] tracking-wider text-text-muted/75 mt-0.5 transition-colors duration-300 group-hover:text-text-muted">
+          {pulled ? 'pull back up to reassemble' : 'seriously, leave it alone'}
+        </span>
+      </div>
+    </button>
+  );
+}
+
 interface PieceEntry {
   el: HTMLDivElement;
   controls: ReturnType<typeof useAnimation>;
@@ -120,16 +243,30 @@ function FallingPiece({
 function GravityCollapse({ onContact }: { onContact: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   // Default assembled on load: zero edge-clipping, full readability & clickability.
-  // Visitors can opt in to the interactive physics scatter Easter egg via the toggle button.
+  // Visitors can pull the Easter egg lever to trigger the interactive physics scatter.
+  const [leverPulled, setLeverPulled] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const [draggable, setDraggable] = useState(false);
 
   const copyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const leverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isMobile = useIsMobile();
   const registry = useRef<Map<string, PieceEntry>>(new Map());
+
+  const handleLeverToggle = useCallback(() => {
+    setLeverPulled((prev) => {
+      const next = !prev;
+      if (leverTimer.current) clearTimeout(leverTimer.current);
+      // Let the mechanical lever finish its pull animation before gravity breaks
+      leverTimer.current = setTimeout(() => {
+        setCollapsed(next);
+      }, next ? 150 : 90);
+      return next;
+    });
+  }, []);
 
   const registerPiece = useCallback((
     id: string, el: HTMLDivElement | null,
@@ -205,6 +342,7 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
   useEffect(() => () => {
     if (copyRef.current) clearTimeout(copyRef.current);
     if (dragTimer.current) clearTimeout(dragTimer.current);
+    if (leverTimer.current) clearTimeout(leverTimer.current);
   }, []);
 
   const xs = isMobile ? 0.35 : 0.75;
@@ -219,7 +357,6 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
     { id: 'btn', dx:  160 * xs, dy: 100 * ys, rot: 8,  delay: 0.28 },
     { id: 'eml', dx: -130 * xs, dy: 130 * ys, rot: -7, delay: 0.34 },
     { id: 's0', dx: -120 * xs, dy: -160 * ys, rot: -18, delay: 0.40 },
-    { id: 's1', dx:  220 * xs, dy: -150 * ys, rot:  12, delay: 0.43 },
     { id: 's2', dx: -90 * xs, dy:   20 * ys, rot:  -8, delay: 0.46 },
     { id: 's3', dx:   10 * xs, dy:  90 * ys, rot:  20, delay: 0.49 },
     { id: 's4', dx:  170 * xs, dy:   35 * ys, rot: -14, delay: 0.52 },
@@ -246,15 +383,9 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
       ref={containerRef}
       className={`relative overflow-hidden ${collapsed ? 'min-h-[72vh] md:min-h-[82vh]' : ''}`}
     >
-      {/* Opt-in physics toggle */}
-      <div className="flex justify-center pt-2 pb-2 relative z-[60]">
-        <button
-          onClick={() => setCollapsed((c) => !c)}
-          className="font-mono text-[10px] uppercase tracking-[0.2em] px-4 py-2 border border-white/15 bg-bg/80 backdrop-blur-md text-text-muted hover:border-cyan/50 hover:text-cyan transition-colors rounded-md cursor-pointer flex items-center gap-2"
-        >
-          <span className={`inline-block w-1.5 h-1.5 rounded-full ${collapsed ? 'bg-amber animate-pulse' : 'bg-cyan/60'}`} />
-          {collapsed ? 'Reassemble Section' : 'Drop Gravity (Interactive)'}
-        </button>
+      {/* Easter egg lever */}
+      <div className="flex justify-center pt-2 pb-2 px-4 relative z-[60]">
+        <GravityLever pulled={leverPulled} onToggle={handleLeverToggle} />
       </div>
 
       {/* Content */}
@@ -307,13 +438,12 @@ function GravityCollapse({ onContact }: { onContact: () => void }) {
           </FallingPiece>
         </div>
 
-        {/* Socials — widened container so all 9 icons sit cleanly on 1 desktop row (no orphaned UW icon) */}
+        {/* Socials — all 8 icons sit cleanly on 1 desktop row */}
         <div className="mt-8 pb-20 md:pb-16 flex flex-wrap justify-center gap-2.5 sm:gap-3 md:gap-4 max-w-xs sm:max-w-lg md:max-w-3xl mx-auto px-4">
           {[
             { id: 'c15', icon: <span className="font-mono font-bold text-base leading-none text-cyan">15</span>, label: '15-Min Quick Chat', href: 'https://cal.com/prime-s/15min', highlight: true },
             { id: 'c30', icon: <span className="font-mono font-bold text-base leading-none text-amber">30</span>, label: '30-Min Scope Call', href: 'https://cal.com/prime-s/30min', highlight: true },
             { id: 's0', icon: <Github size={18} />,    label: 'GitHub',            href: 'https://github.com/primuez' },
-            { id: 's1', icon: <Send size={16} className="text-cyan" />, label: 'Telegram', href: 'https://t.me/primuez' },
             { id: 's2', icon: <Linkedin size={18} />,  label: 'LinkedIn',          href: 'https://www.linkedin.com/in/rahul-kasturiya-796910363' },
             { id: 's3', icon: <Twitter size={18} />,   label: 'X / Twitter',       href: 'https://x.com/Primuez' },
             { id: 's4', icon: <Instagram size={18} />, label: 'Instagram',         href: 'https://www.instagram.com/primuez5' },
