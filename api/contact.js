@@ -1,4 +1,4 @@
-import { processContactSubmission } from '../lib/contact-handler.js';
+const CRM_CONTACT_ENDPOINT = 'https://primuez-crm.vercel.app/api/contact';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -14,21 +14,31 @@ export default async function handler(req, res) {
   }
 
   try {
-    const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-    const result = await processContactSubmission(data, process.env);
-    return res.status(result.success ? 200 : 400).json(result);
+    const payload = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
+    const upstream = await fetch(CRM_CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload
+    });
+    const data = await upstream.json();
+    return res.status(upstream.status).json(data);
   } catch (err) {
-    console.error('Contact submission error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Internal Server Error' });
+    console.error('Contact proxy error:', err);
+    return res.status(502).json({ success: false, error: err.message || 'Upstream CRM Error' });
   }
 }
 
 export async function POST(request) {
   try {
-    const data = await request.json();
-    const result = await processContactSubmission(data, process.env);
-    return new Response(JSON.stringify(result), {
-      status: result.success ? 200 : 400,
+    const body = await request.text();
+    const upstream = await fetch(CRM_CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body
+    });
+    const text = await upstream.text();
+    return new Response(text, {
+      status: upstream.status,
       headers: {
         'Content-Type': 'application/json',
         'Access-Control-Allow-Origin': '*'
@@ -36,7 +46,7 @@ export async function POST(request) {
     });
   } catch (err) {
     return new Response(JSON.stringify({ success: false, error: err.message }), {
-      status: 500,
+      status: 502,
       headers: { 'Content-Type': 'application/json' }
     });
   }
